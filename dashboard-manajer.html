@@ -5,71 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Manajer — KDKMP</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
-  body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
+  /* ===== VARIABEL & RESET ===== */
+  :root {
+    --primary: #1565c0;
+    --primary-dark: #0d47a1;
+    --primary-light: #e3f2fd;
+    --bg-body: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-main: #202124;
+    --text-muted: #5f6368;
+    --border: #e0e0e0;
+    --radius: 12px;
+    --shadow: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-hover: 0 8px 24px rgba(21,101,192,0.12);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,Tahoma,sans-serif; }
+  body { background:var(--bg-body); color:var(--text-main); min-height:100vh; display:flex; flex-direction:column; }
 
-  /* ===== NAVBAR (Tema Biru) ===== */
-  .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
-  .navbar-inner { max-width:1300px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#1565c0; font-weight:700; font-size:1.15rem; }
+  /* ===== NAVBAR ===== */
+  .navbar { background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border); }
+  .navbar-inner { max-width:1300px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--primary); font-weight:700; font-size:1.15rem; }
   .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
   .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .nav-links a, .nav-links button { text-decoration:none; color:#333; font-weight:600; font-size:0.9rem; padding:8px 14px; border-radius:8px; background:none; border:none; cursor:pointer; font-family:inherit; transition:0.2s; }
-  .nav-links a:hover, .nav-links button:hover { color:#1565c0; background:#e3f2fd; }
-  .nav-links .btn-logout { background:#1565c0; color:#fff; }
-  .nav-links .btn-logout:hover { background:#0d47a1; color:#fff; }
-  .user-badge { background:#e3f2fd; color:#1565c0; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.85rem; }
+  .nav-links a:hover, .nav-links button:hover { color:var(--primary); background:var(--primary-light); }
+  .nav-links .btn-logout { background:var(--primary); color:#fff; }
+  .nav-links .btn-logout:hover { background:var(--primary-dark); color:#fff; }
+  .user-badge { background:var(--primary-light); color:var(--primary); padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.85rem; }
 
   /* ===== CONTAINER ===== */
-  .container { max-width:1300px; margin:0 auto; padding:24px 20px; flex:1; width:100%; }
-  .page-title { color:#1565c0; font-size:1.5rem; margin-bottom:6px; }
-  .page-sub { color:#777; font-size:0.9rem; margin-bottom:24px; }
+  .container { max-width:1300px; margin:0 auto; padding:24px; flex:1; width:100%; }
+  .page-title { color:var(--primary); font-size:1.6rem; margin-bottom:4px; font-weight:700; }
+  .page-sub { color:var(--text-muted); font-size:0.92rem; margin-bottom:24px; }
 
   /* ===== STATISTIK ===== */
-  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:28px; }
-  .stat-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border-left:5px solid #1565c0; }
-  .stat-card .label { font-size:0.8rem; color:#888; text-transform:uppercase; font-weight:600; }
-  .stat-card .value { font-size:1.8rem; font-weight:700; color:#1565c0; margin-top:6px; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:28px; }
+  .stat-card { background:var(--bg-card); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border-left:5px solid var(--primary); transition:0.2s; }
+  .stat-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-hover); }
+  .stat-card .label { font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:0.5px; }
+  .stat-card .value { font-size:1.7rem; font-weight:700; color:var(--primary); margin-top:6px; }
+  .stat-card .value.small { font-size:1.15rem; }
 
-  /* ===== PANEL & TABEL ===== */
-  .panel { background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:22px; margin-bottom:24px; }
-  .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
-  .panel-head h2 { color:#1565c0; font-size:1.15rem; }
+  /* ===== PANEL ===== */
+  .panel { background:var(--bg-card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin-bottom:24px; }
+  .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
+  .panel-head h2 { color:var(--primary); font-size:1.15rem; }
 
-  .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit; transition:0.2s; }
-  .btn-primary { background:#1565c0; color:#fff; }
-  .btn-primary:hover { background:#0d47a1; }
+  /* ===== TOMBOL ===== */
+  .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit; transition:0.2s; display:inline-flex; align-items:center; gap:6px; }
+  .btn-primary { background:var(--primary); color:#fff; }
+  .btn-primary:hover { background:var(--primary-dark); }
   .btn-secondary { background:#eee; color:#333; }
   .btn-secondary:hover { background:#ddd; }
   .btn-sm { padding:5px 12px; font-size:0.8rem; }
   .btn:disabled { opacity:0.6; cursor:not-allowed; }
 
+  /* ===== TABEL ===== */
+  .table-wrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:0.9rem; }
   th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; }
-  th { background:#e3f2fd; color:#1565c0; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.4px; }
+  th { background:#e3f2fd; color:var(--primary); font-weight:700; font-size:0.8rem; text-transform:uppercase; letter-spacing:0.4px; }
   tr:hover td { background:#fafafa; }
-  .table-wrap { overflow-x:auto; }
   .empty, .loading { text-align:center; padding:30px; color:#888; }
 
   /* ===== MODAL ===== */
   .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
   .modal-overlay.show { display:flex; }
-  .modal { background:#fff; border-radius:14px; padding:26px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; }
-  .modal h3 { color:#1565c0; margin-bottom:18px; }
+  .modal { background:#fff; border-radius:14px; padding:26px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; box-shadow:0 10px 40px rgba(0,0,0,0.2); }
+  .modal h3 { color:var(--primary); margin-bottom:18px; font-size:1.2rem; }
   .form-group { margin-bottom:14px; }
   .form-group label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:5px; color:#444; }
-  .form-group input { width:100%; padding:10px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:0.9rem; outline:none; font-family:inherit; }
-  .form-group input:focus { border-color:#1565c0; }
-  .form-group input:disabled { background:#f5f5f5; color:#888; cursor:not-allowed; }
+  .form-group input, .form-group select, .form-group textarea { width:100%; padding:10px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:0.9rem; outline:none; font-family:inherit; transition:0.2s; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--primary); }
   .modal-actions { display:flex; gap:10px; margin-top:20px; }
   .modal-actions .btn { flex:1; }
 
-  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
+  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px; font-size:0.85rem; }
   footer .brand-foot { color:#42a5f5; font-weight:700; margin-bottom:4px; }
+
+  @media (max-width:768px) {
+    .navbar-inner { justify-content:center; }
+    .stats-grid { grid-template-columns:1fr 1fr; }
+    .page-title { font-size:1.3rem; }
+  }
 </style>
 </head>
 <body>
 
+<!-- ===== NAVBAR ===== -->
 <div class="navbar">
   <div class="navbar-inner">
     <a href="index.html" class="brand">
@@ -85,32 +109,112 @@
   </div>
 </div>
 
+<!-- ===== KONTEN ===== -->
 <div class="container">
   <div id="loading" class="loading">Memeriksa akses manajer...</div>
 
   <div id="content" style="display:none;">
     <h1 class="page-title">Dashboard Manajer</h1>
-    <p class="page-sub">Pantau ketersediaan produk, perbarui harga, dan kelola tata letak rak.</p>
+    <p class="page-sub">Pantau produk, pengguna, anggota koperasi, serta buat laporan harian.</p>
 
     <!-- Statistik -->
     <div class="stats-grid">
-      <div class="stat-card"><div class="label">Total Produk</div><div class="value" id="stat-produk">-</div></div>
-      <div class="stat-card"><div class="label">Nilai Total Stok</div><div class="value" id="stat-nilai" style="font-size:1.3rem;">-</div></div>
-      <div class="stat-card"><div class="label">Sebaran Rak</div><div class="value" id="stat-rak" style="font-size:1rem;">-</div></div>
+      <div class="stat-card">
+        <div class="label">Total Produk</div>
+        <div class="value" id="stat-produk">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Nilai Total Stok</div>
+        <div class="value small" id="stat-nilai">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Total Anggota</div>
+        <div class="value" id="stat-anggota">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Total Pengguna</div>
+        <div class="value" id="stat-user">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Laporan Hari Ini</div>
+        <div class="value" id="stat-laporan">-</div>
+      </div>
     </div>
 
-    <!-- Tabel Produk -->
+    <!-- ===== LAPORAN HARIAN MANAJER ===== -->
     <div class="panel">
       <div class="panel-head">
-        <h2>Daftar Produk & Harga</h2>
-        <span style="font-size:0.8rem;color:#1565c0;font-weight:600;background:#e3f2fd;padding:4px 10px;border-radius:10px;">
-          *Hanya dapat mengubah Harga & Baris
+        <h2>📝 Laporan Harian Manajer</h2>
+        <button class="btn btn-primary" onclick="bukaModalLaporan()">+ Buat Laporan Hari Ini</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Ringkasan Kegiatan</th>
+              <th>Kendala</th>
+              <th>Petugas</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-laporan">
+            <tr><td colspan="5" class="empty">Memuat laporan harian...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== DAFTAR ANGGOTA (Read-only) ===== -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>👥 Daftar Anggota Koperasi</h2>
+        <span style="font-size:0.78rem;color:var(--primary);font-weight:600;background:var(--primary-light);padding:4px 10px;border-radius:10px;">
+          *Manajer hanya dapat memantau
         </span>
       </div>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Nama Produk</th><th>Rak</th><th>Baris</th><th>Jenis</th><th>Harga</th><th>Aksi</th></tr>
+            <tr><th>Nama</th><th>No HP</th><th>Alamat</th><th>Tanggal Gabung</th></tr>
+          </thead>
+          <tbody id="tbody-anggota">
+            <tr><td colspan="4" class="empty">Memuat data anggota...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== DAFTAR PENGGUNA (Manajer dapat menambah) ===== -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>🔐 Daftar Pengguna (Akses Sistem)</h2>
+        <button class="btn btn-primary" onclick="bukaModalUser()">+ Tambah Pengguna</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Email</th><th>Nama</th><th>Role</th><th>UID</th></tr>
+          </thead>
+          <tbody id="tbody-user">
+            <tr><td colspan="4" class="empty">Memuat pengguna...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== DAFTAR PRODUK (Manajer dapat update harga/baris) ===== -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>📦 Daftar Produk & Harga</h2>
+        <span style="font-size:0.78rem;color:var(--primary);font-weight:600;background:var(--primary-light);padding:4px 10px;border-radius:10px;">
+          *Klik "Update" untuk ubah Harga/Baris
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nama</th><th>Rak</th><th>Baris</th><th>Jenis</th><th>Harga</th><th>Aksi</th></tr>
           </thead>
           <tbody id="tbody-produk">
             <tr><td colspan="6" class="empty">Memuat produk...</td></tr>
@@ -121,28 +225,84 @@
   </div>
 </div>
 
-<!-- ===== MODAL EDIT HARGA & BARIS ===== -->
-<div class="modal-overlay" id="modal-edit">
+<!-- ===== MODAL LAPORAN HARIAN ===== -->
+<div class="modal-overlay" id="modal-laporan">
   <div class="modal">
-    <h3>Update Data Produk</h3>
-    <input type="hidden" id="e-id">
-    
+    <h3 id="modal-laporan-title">Buat Laporan Harian</h3>
+    <input type="hidden" id="l-id">
     <div class="form-group">
-      <label>Nama Produk (Tidak dapat diubah)</label>
-      <input type="text" id="e-nama" disabled>
+      <label>Tanggal</label>
+      <input type="date" id="l-tanggal" required>
+    </div>
+    <div class="form-group">
+      <label>Ringkasan Kegiatan</label>
+      <textarea id="l-kegiatan" rows="4" placeholder="cth: Penerimaan stok beras 50 karung, penjualan 30 karung..." required></textarea>
+    </div>
+    <div class="form-group">
+      <label>Kendala</label>
+      <textarea id="l-kendala" rows="3" placeholder="cth: Stok gula menipis, pengiriman pupuk tertunda"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Petugas / Manajer</label>
+      <input type="text" id="l-petugas" placeholder="Nama manajer" required>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="tutupModalLaporan()">Batal</button>
+      <button class="btn btn-primary" id="btn-simpan-laporan" onclick="simpanLaporan()">Simpan Laporan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL TAMBAH PENGGUNA ===== -->
+<div class="modal-overlay" id="modal-user">
+  <div class="modal">
+    <h3>Tambah Pengguna Baru</h3>
+    <div class="form-group">
+      <label>Nama Lengkap</label>
+      <input type="text" id="u-nama" placeholder="cth: Siti Aminah" required>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="u-email" placeholder="cth: siti@kdkmp.id" required>
+    </div>
+    <div class="form-group">
+      <label>Password (min. 6 karakter)</label>
+      <input type="password" id="u-password" placeholder="••••••••" required minlength="6">
+    </div>
+    <div class="form-group">
+      <label>Role</label>
+      <select id="u-role">
+        <option value="anggota">Anggota (hanya baca katalog)</option>
+        <option value="manajer">Manajer</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="tutupModalUser()">Batal</button>
+      <button class="btn btn-primary" id="btn-simpan-user" onclick="simpanUser()">Simpan Pengguna</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL EDIT PRODUK ===== -->
+<div class="modal-overlay" id="modal-edit-produk">
+  <div class="modal">
+    <h3>Update Harga & Baris</h3>
+    <input type="hidden" id="p-id">
+    <div class="form-group">
+      <label>Nama Produk</label>
+      <input type="text" id="p-nama" disabled>
     </div>
     <div class="form-group">
       <label>Harga (Rp)</label>
-      <input type="number" id="e-harga" placeholder="cth: 65000">
+      <input type="number" id="p-harga" required>
     </div>
     <div class="form-group">
       <label>Baris Rak</label>
-      <input type="text" id="e-baris" placeholder="cth: 1">
+      <input type="text" id="p-baris" required>
     </div>
-
     <div class="modal-actions">
-      <button class="btn btn-secondary" onclick="tutupModal()">Batal</button>
-      <button class="btn btn-primary" id="btn-simpan" onclick="simpanEdit()">Simpan Perubahan</button>
+      <button class="btn btn-secondary" onclick="tutupModalProduk()">Batal</button>
+      <button class="btn btn-primary" id="btn-simpan-produk" onclick="simpanEditProduk()">Simpan Perubahan</button>
     </div>
   </div>
 </div>
@@ -154,10 +314,12 @@
 
 <script type="module">
   import { auth, db, getUserProfile } from "./firebase-config.js";
-  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { onAuthStateChanged, signOut, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import {
+    collection, getDocs, doc, updateDoc, addDoc, deleteDoc, setDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  // 🔑 PEMETAAN UID → ROLE (Sama dengan halaman lain)
+  // 🔑 PEMETAAN UID → ROLE (sama dengan halaman lain)
   const UID_ROLE_MAP = {
     "0Rcrzxm05dND7c3VmLMoNM9cLZC2": "admin",
     "BSVJ8dKUi0M7r4hVOuQyud1KJL33": "manajer"
@@ -168,14 +330,15 @@
     try {
       const profil = await getUserProfile(user);
       return profil.role || "anggota";
-    } catch (e) {
-      return "anggota";
-    }
+    } catch { return "anggota"; }
   }
 
   let produkList = [];
+  let anggotaList = [];
+  let userList = [];
+  let laporanList = [];
 
-  // ===== GUARD AUTH & ROLE (Manajer / Admin) =====
+  // ===== GUARD AUTH + ROLE =====
   onAuthStateChanged(auth, async (user) => {
     const loading = document.getElementById("loading");
     const content = document.getElementById("content");
@@ -190,10 +353,9 @@
       const role = await resolveRole(user);
       console.log("[dashboard-manajer] uid:", user.uid, "role:", role);
 
-      // Izinkan Manajer DAN Admin masuk ke halaman ini
+      // Izinkan Manajer DAN Admin
       if (role !== "manajer" && role !== "admin") {
-        loading.innerHTML = `Akses ditolak. Role Anda: <b style="color:#1565c0">${role}</b>.
-          Halaman ini hanya untuk Manajer.<br><br>
+        loading.innerHTML = `Akses ditolak. Role Anda: <b style="color:#1565c0">${role}</b>.<br><br>
           <a href='index.html' style='color:#1565c0;font-weight:700'>Beranda</a> |
           <a href='login.html' style='color:#1565c0;font-weight:700'>Login ulang</a>`;
         return;
@@ -210,13 +372,247 @@
       loading.style.display = "none";
       content.style.display = "block";
 
-      await muatProduk();
+      // Prefill nama petugas di form laporan
+      document.getElementById("l-petugas").value = namaTampil;
+
+      await muatSemuaData();
     } catch (err) {
       loading.textContent = "Gagal memuat profil: " + err.message;
     }
   });
 
-  // ===== MUAT DATA PRODUK =====
+  async function muatSemuaData() {
+    await Promise.all([muatProduk(), muatAnggota(), muatUser(), muatLaporan()]);
+  }
+
+  // ===== LAPORAN HARIAN =====
+  async function muatLaporan() {
+    const tbody = document.getElementById("tbody-laporan");
+    try {
+      const snap = await getDocs(collection(db, "laporan_harian"));
+      laporanList = [];
+      snap.forEach(d => laporanList.push({ id: d.id, ...d.data() }));
+
+      // Urutkan: terbaru dulu
+      laporanList.sort((a, b) => (b.tanggal || "").localeCompare(a.tanggal || ""));
+
+      const hariIni = new Date().toISOString().split("T")[0];
+      const jmlHariIni = laporanList.filter(l => l.tanggal === hariIni).length;
+      document.getElementById("stat-laporan").textContent = jmlHariIni;
+
+      if (laporanList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty">Belum ada laporan harian. Klik "+ Buat Laporan Hari Ini".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = laporanList.map(l => `
+        <tr>
+          <td>${l.tanggal ? new Date(l.tanggal).toLocaleDateString("id-ID") : "-"}</td>
+          <td>${l.kegiatan || "-"}</td>
+          <td>${l.kendala || "-"}</td>
+          <td>${l.petugas || "-"}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="editLaporan('${l.id}')">Edit</button>
+          </td>
+        </tr>
+      `).join("");
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty">Gagal: ${err.message}</td></tr>`;
+    }
+  }
+
+  window.bukaModalLaporan = () => {
+    document.getElementById("modal-laporan-title").textContent = "Buat Laporan Harian";
+    document.getElementById("l-id").value = "";
+    document.getElementById("l-tanggal").value = new Date().toISOString().split("T")[0];
+    document.getElementById("l-kegiatan").value = "";
+    document.getElementById("l-kendala").value = "";
+    document.getElementById("modal-laporan").classList.add("show");
+  };
+
+  window.editLaporan = (id) => {
+    const l = laporanList.find(x => x.id === id);
+    if (!l) return;
+    document.getElementById("modal-laporan-title").textContent = "Edit Laporan Harian";
+    document.getElementById("l-id").value = id;
+    document.getElementById("l-tanggal").value = l.tanggal || "";
+    document.getElementById("l-kegiatan").value = l.kegiatan || "";
+    document.getElementById("l-kendala").value = l.kendala || "";
+    document.getElementById("l-petugas").value = l.petugas || "";
+    document.getElementById("modal-laporan").classList.add("show");
+  };
+
+  window.tutupModalLaporan = () => document.getElementById("modal-laporan").classList.remove("show");
+
+  window.simpanLaporan = async () => {
+    const id = document.getElementById("l-id").value;
+    const data = {
+      tanggal: document.getElementById("l-tanggal").value,
+      kegiatan: document.getElementById("l-kegiatan").value.trim(),
+      kendala: document.getElementById("l-kendala").value.trim(),
+      petugas: document.getElementById("l-petugas").value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+    if (!data.tanggal || !data.kegiatan || !data.petugas) {
+      alert("Tanggal, Kegiatan, dan Petugas wajib diisi.");
+      return;
+    }
+    const btn = document.getElementById("btn-simpan-laporan");
+    btn.disabled = true; btn.textContent = "Menyimpan...";
+    try {
+      if (id) await updateDoc(doc(db, "laporan_harian", id), data);
+      else    await addDoc(collection(db, "laporan_harian"), { ...data, createdAt: new Date().toISOString() });
+      tutupModalLaporan();
+      await muatLaporan();
+    } catch (err) {
+      alert("Gagal menyimpan laporan: " + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Simpan Laporan";
+    }
+  };
+
+  // ===== ANGGOTA (Read-only) =====
+  async function muatAnggota() {
+    const tbody = document.getElementById("tbody-anggota");
+    try {
+      const snap = await getDocs(collection(db, "anggota"));
+      anggotaList = [];
+      snap.forEach(d => anggotaList.push({ id: d.id, ...d.data() }));
+
+      document.getElementById("stat-anggota").textContent = anggotaList.length;
+
+      if (anggotaList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty">Belum ada anggota koperasi.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = anggotaList.map(a => `
+        <tr>
+          <td><b>${a.nama || "-"}</b></td>
+          <td>${a.noHp || "-"}</td>
+          <td>${a.alamat || "-"}</td>
+          <td>${a.tanggalGabung ? new Date(a.tanggalGabung).toLocaleDateString("id-ID") : "-"}</td>
+        </tr>
+      `).join("");
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty">Gagal: ${err.message}</td></tr>`;
+    }
+  }
+
+  // ===== PENGGUNA (Read + Tambah) =====
+  async function muatUser() {
+    const tbody = document.getElementById("tbody-user");
+    try {
+      const snap = await getDocs(collection(db, "users"));
+      userList = [];
+      snap.forEach(d => userList.push({ id: d.id, ...d.data() }));
+      document.getElementById("stat-user").textContent = userList.length;
+
+      if (userList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty">Belum ada data pengguna.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = userList.map(u => `
+        <tr>
+          <td>${u.email || "-"}</td>
+          <td>${u.nama || "-"}</td>
+          <td><b style="color:${u.role === 'admin' ? '#c62828' : (u.role === 'manajer' ? '#1565c0' : '#666')}">${u.role || "anggota"}</b></td>
+          <td style="font-family:monospace;font-size:0.78rem;color:#888">${u.id}</td>
+        </tr>
+      `).join("");
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="4" class="empty">Gagal: ${err.message}</td></tr>`;
+    }
+  }
+
+  window.bukaModalUser = () => {
+    document.getElementById("u-nama").value = "";
+    document.getElementById("u-email").value = "";
+    document.getElementById("u-password").value = "";
+    document.getElementById("u-role").value = "anggota";
+    document.getElementById("modal-user").classList.add("show");
+  };
+
+  window.tutupModalUser = () => document.getElementById("modal-user").classList.remove("show");
+
+  window.simpanUser = async () => {
+    const nama = document.getElementById("u-nama").value.trim();
+    const email = document.getElementById("u-email").value.trim();
+    const password = document.getElementById("u-password").value;
+    const role = document.getElementById("u-role").value;
+
+    if (!nama || !email || !password) {
+      alert("Nama, Email, dan Password wajib diisi.");
+      return;
+    }
+    if (password.length < 6) {
+      alert("Password minimal 6 karakter.");
+      return;
+    }
+
+    const btn = document.getElementById("btn-simpan-user");
+    btn.disabled = true; btn.textContent = "Menyimpan...";
+
+    try {
+      // Simpan sesi admin/manajer saat ini
+      const currentUserSesi = auth.currentUser;
+
+      // Buat user baru di Firebase Auth
+      // (Catatan: sign-in sesi saat ini akan berubah ke user baru karena Firebase Auth
+      //  menggunakan satu sesi per browser. Kita akan signOut user baru & login ulang?)
+      // SOLUSI: gunakan createUserWithEmailAndPassword lalu segera signOut,
+      // dan minta pengguna login ulang jika perlu. Namun ini akan mengganggu sesi admin/manajer.
+      //
+      // Alternatif aman: gunakan secondary Firebase App instance.
+      // Untuk sederhananya di demo ini, kita gunakan secondary app.
+      const secondaryApp = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js").then(mod => {
+        // Reuse config dari firebase-config
+        const config = {
+          apiKey: "AIzaSyDsbQ3b_V7dnJnWxREQ8WRdd-JG71PxTOU",
+          authDomain: "kdkmp-f5e2c.firebaseapp.com",
+          projectId: "kdkmp-f5e2c",
+          storageBucket: "kdkmp-f5e2c.firebasestorage.app",
+          messagingSenderId: "179996552043",
+          appId: "1:179996552043:web:ce8f85b2e685c929b07a2e"
+        };
+        return mod.initializeApp(config, "secondary-" + Date.now());
+      });
+
+      const secondaryAuth = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js").then(mod => {
+        return mod.getAuth(secondaryApp);
+      });
+
+      const cred = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+      await updateProfile(cred.user, { displayName: nama });
+
+      // Simpan dokumen users/{uid} di Firestore
+      await setDoc(doc(db, "users", cred.user.uid), {
+        email: cred.user.email,
+        nama: nama,
+        role: role,
+        createdAt: new Date().toISOString()
+      });
+
+      // Sign out dari secondary auth (sesi utama tidak terganggu)
+      await signOut(secondaryAuth);
+
+      tutupModalUser();
+      await muatUser();
+      alert(`Pengguna ${email} berhasil ditambahkan dengan role ${role}.`);
+    } catch (err) {
+      let msg = err.message;
+      if (err.code === "auth/email-already-in-use") msg = "Email sudah terdaftar.";
+      else if (err.code === "auth/invalid-email") msg = "Format email tidak valid.";
+      else if (err.code === "auth/weak-password") msg = "Password minimal 6 karakter.";
+      else if (err.code === "permission-denied") msg = "Tidak punya izin menulis users. Pastikan Firestore Rules mengizinkan.";
+      alert("Gagal menambah pengguna: " + msg);
+    } finally {
+      btn.disabled = false; btn.textContent = "Simpan Pengguna";
+    }
+  };
+
+  // ===== PRODUK (Read + Update harga/baris) =====
   async function muatProduk() {
     const tbody = document.getElementById("tbody-produk");
     try {
@@ -224,23 +620,15 @@
       produkList = [];
       snap.forEach(d => produkList.push({ id: d.id, ...d.data() }));
 
-      // Hitung Statistik
       document.getElementById("stat-produk").textContent = produkList.length;
-      
-      const totalNilai = produkList.reduce((sum, p) => sum + (Number(p.harga) || 0), 0);
+      const totalNilai = produkList.reduce((s, p) => s + (Number(p.harga) || 0), 0);
       document.getElementById("stat-nilai").textContent = "Rp " + totalNilai.toLocaleString("id-ID");
-
-      const perRak = {};
-      produkList.forEach(p => { perRak[p.rak] = (perRak[p.rak] || 0) + 1; });
-      const sebaranStr = Object.entries(perRak).sort().map(([r, n]) => `Rak ${r}: ${n}`).join(" | ");
-      document.getElementById("stat-rak").textContent = sebaranStr || "-";
 
       if (produkList.length === 0) {
         tbody.innerHTML = `<tr><td colspan="6" class="empty">Belum ada produk.</td></tr>`;
         return;
       }
 
-      // Render Tabel
       tbody.innerHTML = produkList.map(p => `
         <tr>
           <td><b>${p.nama || "-"}</b></td>
@@ -249,52 +637,41 @@
           <td>${p.jenis || "-"}</td>
           <td style="color:#1565c0;font-weight:600;">Rp ${Number(p.harga || 0).toLocaleString("id-ID")}</td>
           <td>
-            <button class="btn btn-primary btn-sm" onclick="editProduk('${p.id}')">Update Harga/Stok</button>
+            <button class="btn btn-primary btn-sm" onclick="editProduk('${p.id}')">Update</button>
           </td>
         </tr>
       `).join("");
-
     } catch (err) {
-      tbody.innerHTML = `<tr><td colspan="6" class="empty">Gagal memuat data: ${err.message}</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="empty">Gagal: ${err.message}</td></tr>`;
     }
   }
 
-  // ===== MODAL EDIT =====
   window.editProduk = (id) => {
     const p = produkList.find(x => x.id === id);
     if (!p) return;
-    
-    document.getElementById("e-id").value = id;
-    document.getElementById("e-nama").value = p.nama || "";
-    document.getElementById("e-harga").value = p.harga || 0;
-    document.getElementById("e-baris").value = p.baris || "";
-    
-    document.getElementById("modal-edit").classList.add("show");
+    document.getElementById("p-id").value = id;
+    document.getElementById("p-nama").value = p.nama || "";
+    document.getElementById("p-harga").value = p.harga || 0;
+    document.getElementById("p-baris").value = p.baris || "";
+    document.getElementById("modal-edit-produk").classList.add("show");
   };
 
-  window.tutupModal = () => {
-    document.getElementById("modal-edit").classList.remove("show");
-  };
+  window.tutupModalProduk = () => document.getElementById("modal-edit-produk").classList.remove("show");
 
-  window.simpanEdit = async () => {
-    const id = document.getElementById("e-id").value;
-    const hargaBaru = Number(document.getElementById("e-harga").value) || 0;
-    const barisBaru = document.getElementById("e-baris").value.trim();
-    
-    const btn = document.getElementById("btn-simpan");
+  window.simpanEditProduk = async () => {
+    const id = document.getElementById("p-id").value;
+    const harga = Number(document.getElementById("p-harga").value) || 0;
+    const baris = document.getElementById("p-baris").value.trim();
+    const btn = document.getElementById("btn-simpan-produk");
     btn.disabled = true; btn.textContent = "Menyimpan...";
-    
     try {
-      // Hanya update field harga, baris, dan updatedAt
-      await updateDoc(doc(db, "produk", id), { 
-        harga: hargaBaru, 
-        baris: barisBaru,
-        updatedAt: new Date().toISOString()
+      await updateDoc(doc(db, "produk", id), {
+        harga, baris, updatedAt: new Date().toISOString()
       });
-      tutupModal();
+      tutupModalProduk();
       await muatProduk();
     } catch (err) {
-      alert("Gagal menyimpan perubahan: " + err.message);
+      alert("Gagal menyimpan: " + err.message);
     } finally {
       btn.disabled = false; btn.textContent = "Simpan Perubahan";
     }
