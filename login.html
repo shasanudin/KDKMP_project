@@ -39,7 +39,6 @@
   .pesan { text-align:center; font-size:0.88rem; margin-top:14px; font-weight:600; min-height:20px; }
   .pesan.error { color:#c62828; }
   .pesan.sukses { color:#2e7d32; }
-
   .hidden { display:none; }
 
   footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
@@ -75,10 +74,10 @@
     </div>
 
     <!-- FORM LOGIN -->
-    <form id="form-login">
+    <form id="form-login" autocomplete="on">
       <div class="form-group">
         <label>Email</label>
-        <input type="email" id="login-email" placeholder="nama@email.com" required autocomplete="email">
+        <input type="email" id="login-email" placeholder="nama@email.com" required autocomplete="username">
       </div>
       <div class="form-group">
         <label>Password</label>
@@ -89,14 +88,14 @@
     </form>
 
     <!-- FORM REGISTER -->
-    <form id="form-register" class="hidden">
+    <form id="form-register" class="hidden" autocomplete="off">
       <div class="form-group">
         <label>Nama Lengkap</label>
         <input type="text" id="reg-nama" placeholder="Nama Anda" required>
       </div>
       <div class="form-group">
         <label>Email</label>
-        <input type="email" id="reg-email" placeholder="nama@email.com" required autocomplete="email">
+        <input type="email" id="reg-email" placeholder="nama@email.com" required autocomplete="username">
       </div>
       <div class="form-group">
         <label>Password (min. 6 karakter)</label>
@@ -114,7 +113,7 @@
 </footer>
 
 <script type="module">
-  import { auth, getUserProfile, redirectByRole } from "./firebase-config.js";
+  import { auth, getUserProfile } from "./firebase-config.js";
   import {
     signInWithEmailAndPassword,
     createUserWithEmailAndPassword,
@@ -125,14 +124,28 @@
   import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
   import { db } from "./firebase-config.js";
 
-  // ===== Cek sesi: kalau sudah login, langsung redirect sesuai role =====
+  // Flag: true saat form sedang submit manual.
+  // Mencegah onAuthStateChanged ikut redirect & menyebabkan loop.
+  let sedangLogin = false;
+  let sudahRedirect = false;
+
+  // ===== Sesi sudah ada? Redirect hanya jika role admin/manajer =====
   onAuthStateChanged(auth, async (user) => {
-    if (!user) return;
+    if (!user) return;               // belum login → biarkan form
+    if (sedangLogin) return;         // sedang submit manual → biarkan submit yang urus
+    if (sudahRedirect) return;       // sudah pernah redirect → jangan ulangi
+
     try {
       const profil = await getUserProfile(user);
-      redirectByRole(profil.role);
+      if (profil.role === "admin" || profil.role === "manajer") {
+        sudahRedirect = true;
+        window.location.replace(
+          profil.role === "admin" ? "dashboard-admin.html" : "dashboard-manajer.html"
+        );
+      }
+      // Anggota: biarkan tetap di halaman login
     } catch (e) {
-      console.warn("Gagal cek profil:", e.message);
+      console.warn("Cek sesi gagal:", e.message);
     }
   });
 
@@ -153,22 +166,40 @@
   document.getElementById("form-login").addEventListener("submit", async (e) => {
     e.preventDefault();
     const pesan = document.getElementById("pesan-login");
-    const btn = document.getElementById("btn-login");
+    const btn   = document.getElementById("btn-login");
+    const email = document.getElementById("login-email").value.trim();
+    const pass  = document.getElementById("login-password").value;
+
+    if (!email || !pass) { pesan.className = "pesan error"; pesan.textContent = "Email & password wajib diisi."; return; }
+
+    sedangLogin = true;
     pesan.className = "pesan"; pesan.textContent = "Memproses...";
     btn.disabled = true; btn.textContent = "Memproses...";
 
     try {
-      const cred = await signInWithEmailAndPassword(
-        auth,
-        document.getElementById("login-email").value.trim(),
-        document.getElementById("login-password").value
-      );
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
       const profil = await getUserProfile(cred.user);
+
+      if (profil.role === "admin") {
+        pesan.className = "pesan sukses";
+        pesan.textContent = "Login berhasil. Mengalihkan ke Dashboard Admin...";
+        sudahRedirect = true;
+        window.location.replace("dashboard-admin.html");
+        return;
+      }
+      if (profil.role === "manajer") {
+        pesan.className = "pesan sukses";
+        pesan.textContent = "Login berhasil. Mengalihkan ke Dashboard Manajer...";
+        sudahRedirect = true;
+        window.location.replace("dashboard-manajer.html");
+        return;
+      }
+      // Anggota: sukses login, tetap di halaman dengan info
       pesan.className = "pesan sukses";
-      pesan.textContent = `Login berhasil (${profil.role}). Mengalihkan...`;
-      setTimeout(() => redirectByRole(profil.role), 900);
+      pesan.textContent = "Login berhasil. Selamat datang!";
+      setTimeout(() => { window.location.replace("index.html"); }, 800);
+
     } catch (err) {
-      pesan.className = "pesan error";
       const map = {
         "auth/invalid-email": "Format email tidak valid.",
         "auth/user-not-found": "Akun tidak ditemukan.",
@@ -177,7 +208,9 @@
         "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi nanti.",
         "auth/network-request-failed": "Koneksi internet bermasalah."
       };
+      pesan.className = "pesan error";
       pesan.textContent = map[err.code] || ("Gagal login: " + err.message);
+      sedangLogin = false;
       btn.disabled = false; btn.textContent = "Masuk";
     }
   });
@@ -186,18 +219,17 @@
   document.getElementById("form-register").addEventListener("submit", async (e) => {
     e.preventDefault();
     const pesan = document.getElementById("pesan-register");
-    const btn = document.getElementById("btn-register");
-    const nama = document.getElementById("reg-nama").value.trim();
+    const btn   = document.getElementById("btn-register");
+    const nama  = document.getElementById("reg-nama").value.trim();
     const email = document.getElementById("reg-email").value.trim();
-    const password = document.getElementById("reg-password").value;
+    const pass  = document.getElementById("reg-password").value;
 
     pesan.className = "pesan"; pesan.textContent = "Mendaftarkan...";
     btn.disabled = true; btn.textContent = "Mendaftarkan...";
 
     try {
-      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: nama });
-      // Buat dokumen profil di users/{uid} dengan role default "anggota"
       await setDoc(doc(db, "users", cred.user.uid), {
         email: cred.user.email,
         nama,
@@ -206,26 +238,27 @@
       });
       pesan.className = "pesan sukses";
       pesan.textContent = "Registrasi berhasil! Silakan login.";
+      // signOut agar tidak auto-redirect; user kembali ke tab login
+      await signOut(auth);
       setTimeout(() => {
         switchTab("login");
         document.getElementById("login-email").value = email;
         btn.disabled = false; btn.textContent = "Daftar";
-      }, 1200);
+      }, 1000);
     } catch (err) {
-      pesan.className = "pesan error";
       const map = {
         "auth/email-already-in-use": "Email sudah terdaftar. Silakan login.",
         "auth/invalid-email": "Format email tidak valid.",
         "auth/weak-password": "Password minimal 6 karakter.",
         "auth/network-request-failed": "Koneksi internet bermasalah."
       };
+      pesan.className = "pesan error";
       pesan.textContent = map[err.code] || ("Gagal daftar: " + err.message);
       btn.disabled = false; btn.textContent = "Daftar";
     }
   });
 
-  // Expose logout untuk halaman lain bila perlu
-  window.logoutKDKMP = async () => { await signOut(auth); window.location.href = "login.html"; };
+  window.logoutKDKMP = async () => { await signOut(auth); window.location.replace("login.html"); };
 </script>
 
 </body>
