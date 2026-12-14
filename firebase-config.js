@@ -1,6 +1,6 @@
 // firebase-config.js
-// Konfigurasi Firebase KDKMP - Proyek: kdkmp-f5e2c
-// Menggunakan CDN ES Module (tanpa build tool)
+// Proyek Firebase: kdkmp-f5e2c
+// Semua halaman (login, katalog, dashboard) mengimpor dari file ini.
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -17,16 +17,44 @@ const firebaseConfig = {
   measurementId: "G-RF29CM6XJ3"
 };
 
-// Initialize Firebase
-export const app = initializeApp(firebaseConfig);
+export const app  = initializeApp(firebaseConfig);
 export const db   = getFirestore(app);
 export const auth = getAuth(app);
 
-// Analytics hanya aktif jika didukung browser (opsional)
 let analytics = null;
-try {
-  analytics = getAnalytics(app);
-} catch (e) {
-  console.warn("Analytics tidak dapat diaktifkan:", e.message);
-}
+try { analytics = getAnalytics(app); } catch (e) { console.warn("Analytics:", e.message); }
 export { analytics };
+
+// ===== Helper: ambil profil user + role dari Firestore =====
+import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+/**
+ * Mengambil profil user dari koleksi `users/{uid}`.
+ * Jika belum ada, otomatis dibuat dengan role "anggota".
+ */
+export async function getUserProfile(user) {
+  if (!user) return null;
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+  if (snap.exists()) {
+    return { uid: user.uid, email: user.email, ...snap.data() };
+  }
+  // Buat dokumen default
+  const profil = {
+    email: user.email || "",
+    nama: user.displayName || user.email?.split("@")[0] || "Pengguna",
+    role: "anggota",
+    createdAt: new Date().toISOString()
+  };
+  await setDoc(ref, profil);
+  return { uid: user.uid, ...profil };
+}
+
+/**
+ * Redirect sesuai role setelah login.
+ */
+export function redirectByRole(role) {
+  if (role === "admin")        window.location.href = "dashboard-admin.html";
+  else if (role === "manajer") window.location.href = "dashboard-manajer.html";
+  else                         window.location.href = "index.html";
+}
