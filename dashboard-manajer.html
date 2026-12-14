@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Manajer — KDKMP</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
+
+  /* ===== NAVBAR (Tema Biru) ===== */
+  .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+  .navbar-inner { max-width:1300px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#1565c0; font-weight:700; font-size:1.15rem; }
+  .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
+  .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .nav-links a, .nav-links button { text-decoration:none; color:#333; font-weight:600; font-size:0.9rem; padding:8px 14px; border-radius:8px; background:none; border:none; cursor:pointer; font-family:inherit; transition:0.2s; }
+  .nav-links a:hover, .nav-links button:hover { color:#1565c0; background:#e3f2fd; }
+  .nav-links .btn-logout { background:#1565c0; color:#fff; }
+  .nav-links .btn-logout:hover { background:#0d47a1; color:#fff; }
+  .user-badge { background:#e3f2fd; color:#1565c0; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.85rem; }
+
+  /* ===== CONTAINER ===== */
+  .container { max-width:1300px; margin:0 auto; padding:24px 20px; flex:1; width:100%; }
+  .page-title { color:#1565c0; font-size:1.5rem; margin-bottom:6px; }
+  .page-sub { color:#777; font-size:0.9rem; margin-bottom:24px; }
+
+  /* ===== STATISTIK ===== */
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:28px; }
+  .stat-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border-left:5px solid #1565c0; }
+  .stat-card .label { font-size:0.8rem; color:#888; text-transform:uppercase; font-weight:600; }
+  .stat-card .value { font-size:1.8rem; font-weight:700; color:#1565c0; margin-top:6px; }
+
+  /* ===== PANEL & TABEL ===== */
+  .panel { background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:22px; margin-bottom:24px; }
+  .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+  .panel-head h2 { color:#1565c0; font-size:1.15rem; }
+
+  .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit; transition:0.2s; }
+  .btn-primary { background:#1565c0; color:#fff; }
+  .btn-primary:hover { background:#0d47a1; }
+  .btn-secondary { background:#eee; color:#333; }
+  .btn-secondary:hover { background:#ddd; }
+  .btn-sm { padding:5px 12px; font-size:0.8rem; }
+  .btn:disabled { opacity:0.6; cursor:not-allowed; }
+
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; }
+  th { background:#e3f2fd; color:#1565c0; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.4px; }
+  tr:hover td { background:#fafafa; }
+  .table-wrap { overflow-x:auto; }
+  .empty, .loading { text-align:center; padding:30px; color:#888; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
+  .modal-overlay.show { display:flex; }
+  .modal { background:#fff; border-radius:14px; padding:26px; width:100%; max-width:420px; max-height:90vh; overflow-y:auto; }
+  .modal h3 { color:#1565c0; margin-bottom:18px; }
+  .form-group { margin-bottom:14px; }
+  .form-group label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:5px; color:#444; }
+  .form-group input { width:100%; padding:10px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:0.9rem; outline:none; font-family:inherit; }
+  .form-group input:focus { border-color:#1565c0; }
+  .form-group input:disabled { background:#f5f5f5; color:#888; cursor:not-allowed; }
+  .modal-actions { display:flex; gap:10px; margin-top:20px; }
+  .modal-actions .btn { flex:1; }
+
+  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
+  footer .brand-foot { color:#42a5f5; font-weight:700; margin-bottom:4px; }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Logo KDKMP">
+      KDKMP — Manajer
+    </a>
+    <div class="nav-links" id="nav-links" style="display:none;">
+      <span class="user-badge" id="user-badge">Memuat...</span>
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="loading" class="loading">Memeriksa akses manajer...</div>
+
+  <div id="content" style="display:none;">
+    <h1 class="page-title">Dashboard Manajer</h1>
+    <p class="page-sub">Pantau ketersediaan produk, perbarui harga, dan kelola tata letak rak.</p>
+
+    <!-- Statistik -->
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">Total Produk</div><div class="value" id="stat-produk">-</div></div>
+      <div class="stat-card"><div class="label">Nilai Total Stok</div><div class="value" id="stat-nilai" style="font-size:1.3rem;">-</div></div>
+      <div class="stat-card"><div class="label">Sebaran Rak</div><div class="value" id="stat-rak" style="font-size:1rem;">-</div></div>
+    </div>
+
+    <!-- Tabel Produk -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Daftar Produk & Harga</h2>
+        <span style="font-size:0.8rem;color:#1565c0;font-weight:600;background:#e3f2fd;padding:4px 10px;border-radius:10px;">
+          *Hanya dapat mengubah Harga & Baris
+        </span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nama Produk</th><th>Rak</th><th>Baris</th><th>Jenis</th><th>Harga</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tbody-produk">
+            <tr><td colspan="6" class="empty">Memuat produk...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL EDIT HARGA & BARIS ===== -->
+<div class="modal-overlay" id="modal-edit">
+  <div class="modal">
+    <h3>Update Data Produk</h3>
+    <input type="hidden" id="e-id">
+    
+    <div class="form-group">
+      <label>Nama Produk (Tidak dapat diubah)</label>
+      <input type="text" id="e-nama" disabled>
+    </div>
+    <div class="form-group">
+      <label>Harga (Rp)</label>
+      <input type="number" id="e-harga" placeholder="cth: 65000">
+    </div>
+    <div class="form-group">
+      <label>Baris Rak</label>
+      <input type="text" id="e-baris" placeholder="cth: 1">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="tutupModal()">Batal</button>
+      <button class="btn btn-primary" id="btn-simpan" onclick="simpanEdit()">Simpan Perubahan</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="brand-foot">Koperasi Desa Merah Putih</p>
+  <p>&copy; 2025 KDKMP. Dashboard Manajer.</p>
+</footer>
+
+<script type="module">
+  import { auth, db, getUserProfile } from "./firebase-config.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  // 🔑 PEMETAAN UID → ROLE (Sama dengan halaman lain)
+  const UID_ROLE_MAP = {
+    "0Rcrzxm05dND7c3VmLMoNM9cLZC2": "admin",
+    "BSVJ8dKUi0M7r4hVOuQyud1KJL33": "manajer"
+  };
+
+  async function resolveRole(user) {
+    if (UID_ROLE_MAP[user.uid]) return UID_ROLE_MAP[user.uid];
+    try {
+      const profil = await getUserProfile(user);
+      return profil.role || "anggota";
+    } catch (e) {
+      return "anggota";
+    }
+  }
+
+  let produkList = [];
+
+  // ===== GUARD AUTH & ROLE (Manajer / Admin) =====
+  onAuthStateChanged(auth, async (user) => {
+    const loading = document.getElementById("loading");
+    const content = document.getElementById("content");
+    const navLinks = document.getElementById("nav-links");
+
+    if (!user) {
+      loading.innerHTML = "Anda belum login. <a href='login.html' style='color:#1565c0;font-weight:700'>Login di sini</a>";
+      return;
+    }
+
+    try {
+      const role = await resolveRole(user);
+      console.log("[dashboard-manajer] uid:", user.uid, "role:", role);
+
+      // Izinkan Manajer DAN Admin masuk ke halaman ini
+      if (role !== "manajer" && role !== "admin") {
+        loading.innerHTML = `Akses ditolak. Role Anda: <b style="color:#1565c0">${role}</b>.
+          Halaman ini hanya untuk Manajer.<br><br>
+          <a href='index.html' style='color:#1565c0;font-weight:700'>Beranda</a> |
+          <a href='login.html' style='color:#1565c0;font-weight:700'>Login ulang</a>`;
+        return;
+      }
+
+      let namaTampil = user.email || "Manajer";
+      try {
+        const profil = await getUserProfile(user);
+        if (profil.nama) namaTampil = profil.nama;
+      } catch (_) {}
+
+      document.getElementById("user-badge").textContent = `${namaTampil} (${role})`;
+      navLinks.style.display = "flex";
+      loading.style.display = "none";
+      content.style.display = "block";
+
+      await muatProduk();
+    } catch (err) {
+      loading.textContent = "Gagal memuat profil: " + err.message;
+    }
+  });
+
+  // ===== MUAT DATA PRODUK =====
+  async function muatProduk() {
+    const tbody = document.getElementById("tbody-produk");
+    try {
+      const snap = await getDocs(collection(db, "produk"));
+      produkList = [];
+      snap.forEach(d => produkList.push({ id: d.id, ...d.data() }));
+
+      // Hitung Statistik
+      document.getElementById("stat-produk").textContent = produkList.length;
+      
+      const totalNilai = produkList.reduce((sum, p) => sum + (Number(p.harga) || 0), 0);
+      document.getElementById("stat-nilai").textContent = "Rp " + totalNilai.toLocaleString("id-ID");
+
+      const perRak = {};
+      produkList.forEach(p => { perRak[p.rak] = (perRak[p.rak] || 0) + 1; });
+      const sebaranStr = Object.entries(perRak).sort().map(([r, n]) => `Rak ${r}: ${n}`).join(" | ");
+      document.getElementById("stat-rak").textContent = sebaranStr || "-";
+
+      if (produkList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">Belum ada produk.</td></tr>`;
+        return;
+      }
+
+      // Render Tabel
+      tbody.innerHTML = produkList.map(p => `
+        <tr>
+          <td><b>${p.nama || "-"}</b></td>
+          <td>${p.rak || "-"}</td>
+          <td>${p.baris || "-"}</td>
+          <td>${p.jenis || "-"}</td>
+          <td style="color:#1565c0;font-weight:600;">Rp ${Number(p.harga || 0).toLocaleString("id-ID")}</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="editProduk('${p.id}')">Update Harga/Stok</button>
+          </td>
+        </tr>
+      `).join("");
+
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty">Gagal memuat data: ${err.message}</td></tr>`;
+    }
+  }
+
+  // ===== MODAL EDIT =====
+  window.editProduk = (id) => {
+    const p = produkList.find(x => x.id === id);
+    if (!p) return;
+    
+    document.getElementById("e-id").value = id;
+    document.getElementById("e-nama").value = p.nama || "";
+    document.getElementById("e-harga").value = p.harga || 0;
+    document.getElementById("e-baris").value = p.baris || "";
+    
+    document.getElementById("modal-edit").classList.add("show");
+  };
+
+  window.tutupModal = () => {
+    document.getElementById("modal-edit").classList.remove("show");
+  };
+
+  window.simpanEdit = async () => {
+    const id = document.getElementById("e-id").value;
+    const hargaBaru = Number(document.getElementById("e-harga").value) || 0;
+    const barisBaru = document.getElementById("e-baris").value.trim();
+    
+    const btn = document.getElementById("btn-simpan");
+    btn.disabled = true; btn.textContent = "Menyimpan...";
+    
+    try {
+      // Hanya update field harga, baris, dan updatedAt
+      await updateDoc(doc(db, "produk", id), { 
+        harga: hargaBaru, 
+        baris: barisBaru,
+        updatedAt: new Date().toISOString()
+      });
+      tutupModal();
+      await muatProduk();
+    } catch (err) {
+      alert("Gagal menyimpan perubahan: " + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Simpan Perubahan";
+    }
+  };
+
+  // ===== LOGOUT =====
+  window.logout = async () => {
+    await signOut(auth);
+    window.location.replace("login.html");
+  };
+</script>
+
+</body>
+</html>
