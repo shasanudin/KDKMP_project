@@ -5,58 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Katalog Produk — KDKMP</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
-  body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
+  /* ===== RESET & VARIABEL ===== */
+  :root {
+    --primary: #d32f2f;
+    --primary-hover: #b71c1c;
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+    --text-main: #202124;
+    --text-muted: #5f6368;
+    --border: #e0e0e0;
+    --radius-card: 12px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.05);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+  }
+  
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Google Sans', 'Segoe UI', Roboto, sans-serif; }
+  body { background:var(--bg-body); color:var(--text-main); min-height:100vh; display:flex; flex-direction:column; }
 
   /* ===== NAVBAR ===== */
-  .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
-  .navbar-inner { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
-  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.2rem; }
-  .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
-  .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; transition:0.2s; }
-  .nav-links a:hover { color:#c62828; background:#fdeaea; }
-  .nav-links a.active { color:#c62828; background:#fdeaea; }
-  .nav-links a.btn-login { background:#c62828; color:#fff; padding:8px 20px; }
-  .nav-links a.btn-login:hover { background:#a91f1f; color:#fff; }
+  .navbar { background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border); }
+  .navbar-inner { max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text-main); font-weight:600; font-size:1.1rem; }
+  .brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+  .nav-links { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { text-decoration:none; color:var(--text-muted); font-weight:500; font-size:0.95rem; padding:8px 16px; border-radius:8px; transition:0.2s; }
+  .nav-links a:hover { color:var(--primary); background:#fce8e6; }
+  .nav-links a.active { color:var(--primary); background:#fce8e6; font-weight:700; }
+  .nav-links a.btn-login { background:var(--primary); color:#fff; padding:8px 20px; font-weight:600; }
+  .nav-links a.btn-login:hover { background:var(--primary-hover); }
 
-  /* ===== KATALOG ===== */
-  section { padding:40px 20px; max-width:1200px; margin:0 auto; flex:1; width:100%; }
-  h1 { text-align:center; color:#c62828; margin-bottom:8px; font-size:1.7rem; }
-  .section-sub { text-align:center; color:#777; margin-bottom:30px; font-size:0.95rem; }
+  /* ===== HEADER KATALOG ===== */
+  .katalog-header { background:#fff; padding:40px 24px 20px; border-bottom:1px solid var(--border); text-align:center; }
+  .katalog-header h1 { color:var(--text-main); font-size:2rem; font-weight:700; margin-bottom:8px; }
+  .katalog-header p { color:var(--text-muted); font-size:1rem; margin-bottom:24px; }
 
-  /* Filter Bar */
-  .filter-bar { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:30px; }
-  .filter-btn { background:#fff; border:2px solid #c62828; color:#c62828; padding:8px 20px; border-radius:25px; cursor:pointer; font-weight:600; transition:0.25s; font-family:inherit; }
-  .filter-btn:hover, .filter-btn.active { background:#c62828; color:#fff; }
+  /* ===== SEARCH & FILTER BAR ===== */
+  .filter-wrap { max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:16px; }
+  .search-box { display:flex; width:100%; box-shadow:var(--shadow-sm); border-radius:100px; overflow:hidden; border:1px solid var(--border); }
+  .search-box input { flex:1; padding:14px 24px; border:none; outline:none; font-size:1rem; background:#f8f9fa; }
+  .search-box input:focus { background:#fff; }
+  .search-box button { background:var(--primary); color:#fff; border:none; padding:0 24px; font-weight:600; cursor:pointer; transition:0.2s; }
+  .search-box button:hover { background:var(--primary-hover); }
 
-  /* Loading / Empty */
-  .loading, .empty { text-align:center; padding:40px; color:#888; font-weight:600; }
-  .error-msg { text-align:center; padding:30px; color:#c62828; background:#fdeaea; border-radius:10px; margin:20px 0; font-weight:600; }
+  .filter-bar { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .filter-btn { background:#fff; border:1px solid var(--border); color:var(--text-muted); padding:8px 20px; border-radius:100px; cursor:pointer; font-weight:600; font-size:0.9rem; transition:0.2s; font-family:inherit; }
+  .filter-btn:hover { border-color:var(--primary); color:var(--primary); }
+  .filter-btn.active { background:var(--primary); border-color:var(--primary); color:#fff; }
 
-  /* Grid Produk */
-  .rak-container { margin-bottom:40px; }
-  .rak-title { background:#c62828; color:#fff; padding:10px 18px; border-radius:8px; font-size:1.1rem; margin-bottom:20px; display:inline-block; font-weight:700; }
-  .produk-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:18px; }
+  /* ===== KONTEN UTAMA ===== */
+  section { padding:32px 24px; max-width:1200px; margin:0 auto; flex:1; width:100%; }
+  .loading, .empty { text-align:center; padding:60px 20px; color:var(--text-muted); font-weight:500; font-size:1.1rem; }
+  .error-msg { text-align:center; padding:24px; color:var(--primary); background:#fce8e6; border-radius:12px; margin:20px 0; font-weight:600; }
+
+  /* ===== RAK & GRID PRODUK ===== */
+  .rak-container { margin-bottom:48px; }
+  .rak-title { display:flex; align-items:center; gap:8px; color:var(--text-main); font-size:1.25rem; font-weight:700; margin-bottom:20px; padding-bottom:10px; border-bottom:2px solid #f0f0f0; }
+  .rak-title::before { content:""; display:block; width:6px; height:20px; background:var(--primary); border-radius:4px; }
   
-  .produk-card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,0.08); transition:0.25s; display:flex; flex-direction:column; }
-  .produk-card:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(198,40,40,0.15); }
+  .produk-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px; }
   
-  .produk-foto { height:160px; background:#fdeaea; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; }
-  .produk-foto img { width:100%; height:100%; object-fit:cover; }
-  .produk-foto .no-foto { font-size:0.85rem; color:#c62828; font-weight:600; }
+  /* KARTU PRODUK E-COMMERCE */
+  .produk-card { background:var(--bg-card); border-radius:var(--radius-card); overflow:hidden; box-shadow:var(--shadow-sm); transition:transform 0.2s, box-shadow 0.2s; display:flex; flex-direction:column; cursor:pointer; border:1px solid #f0f0f0; }
+  .produk-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); border-color:transparent; }
   
-  .produk-info { padding:14px; flex-grow:1; display:flex; flex-direction:column; }
-  .produk-info .kategori { font-size:0.72rem; color:#c62828; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:4px; }
-  .produk-info h4 { font-size:1.05rem; margin-bottom:6px; color:#222; line-height:1.3; }
-  .produk-info .harga { margin-top:auto; padding-top:10px; font-weight:700; color:#c62828; font-size:1.1rem; }
-  .produk-info .rak-label { font-size:0.75rem; color:#888; margin-top:2px; }
+  .produk-foto { height:200px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; position:relative; padding:12px; }
+  .produk-foto img { width:100%; height:100%; object-fit:contain; transition:transform 0.3s; }
+  .produk-card:hover .produk-foto img { transform:scale(1.05); }
+  .produk-foto .no-foto { font-size:0.9rem; color:var(--text-muted); background:#f1f3f4; padding:8px 16px; border-radius:8px; font-weight:600; }
+  
+  .produk-info { padding:16px; flex-grow:1; display:flex; flex-direction:column; border-top:1px solid #f0f0f0; }
+  .produk-info .kategori { font-size:0.7rem; color:var(--text-muted); font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px; background:#f1f3f4; display:inline-block; padding:2px 8px; border-radius:4px; align-self:flex-start; }
+  .produk-info h4 { font-size:1rem; margin-bottom:8px; color:var(--text-main); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  
+  .produk-info .harga { margin-top:auto; font-weight:700; color:var(--primary); font-size:1.15rem; margin-bottom:4px; }
+  .produk-info .rak-label { font-size:0.75rem; color:var(--text-muted); display:flex; align-items:center; gap:4px; }
+  .produk-info .rak-label svg { width:12px; height:12px; fill:currentColor; }
 
   /* Footer */
-  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; margin-top:auto; }
-  footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:4px; }
+  footer { background:#fff; border-top:1px solid var(--border); color:var(--text-muted); text-align:center; padding:32px 24px; margin-top:auto; }
+  footer .brand-foot { color:var(--primary); font-weight:700; margin-bottom:8px; font-size:1.1rem; }
+  footer p { font-size:0.9rem; margin:4px 0; }
 
-  @media (max-width:768px) { .navbar-inner { justify-content:center; } }
+  @media (max-width:768px) {
+    .navbar-inner { justify-content:center; }
+    .katalog-header h1 { font-size:1.5rem; }
+    .produk-grid { grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; }
+    .produk-foto { height:150px; }
+    .produk-info { padding:12px; }
+    .produk-info h4 { font-size:0.9rem; }
+    .produk-info .harga { font-size:1rem; }
+  }
 </style>
 </head>
 <body>
@@ -66,7 +104,7 @@
   <div class="navbar-inner">
     <a href="index.html" class="brand">
       <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Logo KDKMP">
-      Koperasi Desa Merah Putih
+      KDKMP
     </a>
     <div class="nav-links">
       <a href="index.html">Beranda</a>
@@ -77,20 +115,30 @@
   </div>
 </div>
 
-<!-- ===== KONTEN KATALOG ===== -->
-<section>
-  <h1>Katalog Produk KDKMP</h1>
-  <p class="section-sub">Belanja kebutuhan desa langsung dari Koperasi Desa Merah Putih</p>
+<!-- ===== HEADER & FILTER ===== -->
+<div class="katalog-header">
+  <h1>Katalog Produk</h1>
+  <p>Belanja kebutuhan desa langsung dari Koperasi Desa Merah Putih</p>
+  
+  <div class="filter-wrap">
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Cari produk (misal: Beras, Pupuk)..." onkeyup="cariProduk()">
+      <button onclick="cariProduk()">Cari</button>
+    </div>
 
-  <!-- Tombol Filter -->
-  <div class="filter-bar">
-    <button class="filter-btn active" onclick="filterRak('semua', this)">Semua Produk</button>
-    <button class="filter-btn" onclick="filterRak('A', this)">Rak A (Sembako)</button>
-    <button class="filter-btn" onclick="filterRak('B', this)">Rak B (Pertanian)</button>
-    <button class="filter-btn" onclick="filterRak('C', this)">Rak C (ATK)</button>
+    <!-- Tombol Filter Rak -->
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterRak('semua', this)">Semua</button>
+      <button class="filter-btn" onclick="filterRak('A', this)">Rak A (Sembako)</button>
+      <button class="filter-btn" onclick="filterRak('B', this)">Rak B (Pertanian)</button>
+      <button class="filter-btn" onclick="filterRak('C', this)">Rak C (ATK)</button>
+    </div>
   </div>
+</div>
 
-  <!-- Area Render Firebase -->
+<!-- ===== AREA PRODUK ===== -->
+<section>
   <div id="katalog-area">
     <div class="loading">Memuat produk dari Firebase...</div>
   </div>
@@ -108,6 +156,8 @@
   import { collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   let semuaProduk = [];
+  let filterAktif = "semua";
+  let keywordPencarian = "";
 
   // Label Rak
   const RAK_LABEL = {
@@ -120,7 +170,6 @@
   async function muatProduk() {
     const area = document.getElementById("katalog-area");
     try {
-      // Mengambil data dari koleksi "produk"
       const snap = await getDocs(collection(db, "produk"));
       semuaProduk = [];
       
@@ -133,7 +182,7 @@
         return;
       }
 
-      renderKatalog(semuaProduk);
+      renderKatalog();
 
     } catch (err) {
       console.error("Gagal memuat produk:", err);
@@ -141,36 +190,51 @@
     }
   }
 
-  // 2. Render HTML Katalog
-  function renderKatalog(produkList) {
+  // 2. Render HTML Katalog (dengan Filter & Search)
+  function renderKatalog() {
     const area = document.getElementById("katalog-area");
     
-    // Ambil semua nilai rak unik yang ada di database, lalu urutkan (A, B, C)
-    const rakSet = [...new Set(produkList.map(p => p.rak))].sort();
+    // Filter berdasarkan Rak
+    let filtered = semuaProduk;
+    if (filterAktif !== "semua") {
+      filtered = filtered.filter(p => p.rak === filterAktif);
+    }
+    
+    // Filter berdasarkan Pencarian
+    if (keywordPencarian) {
+      const kw = keywordPencarian.toLowerCase();
+      filtered = filtered.filter(p => 
+        (p.nama && p.nama.toLowerCase().includes(kw)) || 
+        (p.jenis && p.jenis.toLowerCase().includes(kw))
+      );
+    }
 
-    if (rakSet.length === 0) {
-      area.innerHTML = `<div class="empty">Tidak ada produk yang cocok dengan filter.</div>`;
+    if (filtered.length === 0) {
+      area.innerHTML = `<div class="empty">Produk tidak ditemukan. Coba kata kunci lain atau ganti filter rak.</div>`;
       return;
     }
 
+    // Kelompokkan berdasarkan Rak
+    const rakSet = [...new Set(filtered.map(p => p.rak))].sort();
     let html = "";
     
     rakSet.forEach(rak => {
-      // Filter produk hanya untuk rak ini
-      const items = produkList.filter(p => p.rak === rak);
+      const items = filtered.filter(p => p.rak === rak);
       
       html += `<div class="rak-container">
         <h3 class="rak-title">${RAK_LABEL[rak] || "Rak " + rak}</h3>
         <div class="produk-grid">`;
 
       items.forEach(p => {
-        // Format harga ke Rupiah
         const hargaFormatted = Number(p.harga || 0).toLocaleString("id-ID");
         
-        // Cek apakah ada URL foto
+        // Foto Produk
         const fotoHtml = p.foto && p.foto.trim() !== "" 
-          ? `<img src="${p.foto}" alt="${p.nama}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'no-foto\\'>Gagal memuat foto</span>';">`
+          ? `<img src="${p.foto}" alt="${p.nama}" onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\\'no-foto\\'>Foto Tidak Tersedia</span>';">`
           : `<span class="no-foto">Tanpa Foto</span>`;
+
+        // Ikon Pin Lokasi Kecil
+        const iconPin = `<svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>`;
 
         html += `<div class="produk-card">
           <div class="produk-foto">
@@ -180,7 +244,7 @@
             <span class="kategori">${p.jenis || "Umum"}</span>
             <h4>${p.nama || "Tanpa Nama"}</h4>
             <div class="harga">Rp ${hargaFormatted}</div>
-            <div class="rak-label">Lokasi: Rak ${p.rak}${p.baris ? " - Baris " + p.baris : ""}</div>
+            <div class="rak-label">${iconPin} Rak ${p.rak}${p.baris ? " - Baris " + p.baris : ""}</div>
           </div>
         </div>`;
       });
@@ -195,20 +259,17 @@
   window.filterRak = (rak, btn) => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
-    
-    if (rak === "semua") {
-      renderKatalog(semuaProduk);
-    } else {
-      const filtered = semuaProduk.filter(p => p.rak === rak);
-      if (filtered.length === 0) {
-        document.getElementById("katalog-area").innerHTML = `<div class="empty">Belum ada produk di Rak ${rak}.</div>`;
-      } else {
-        renderKatalog(filtered);
-      }
-    }
+    filterAktif = rak;
+    renderKatalog();
   };
 
-  // 4. Cek URL parameter (misal dari index.html diklik ?rak=A)
+  // 4. Fungsi Pencarian
+  window.cariProduk = () => {
+    keywordPencarian = document.getElementById("search-input").value.trim();
+    renderKatalog();
+  };
+
+  // 5. Cek URL parameter (misal dari index.html diklik ?rak=A)
   const urlParams = new URLSearchParams(window.location.search);
   const rakFromUrl = urlParams.get("rak");
 
@@ -216,7 +277,9 @@
   muatProduk().then(() => {
     if (rakFromUrl) {
       const btn = [...document.querySelectorAll(".filter-btn")].find(b => b.textContent.includes("Rak " + rakFromUrl));
-      if (btn) filterRak(rakFromUrl, btn);
+      if (btn) {
+        btn.click(); // Simulasi klik tombol filter
+      }
     }
   });
 
