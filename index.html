@@ -3,99 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Koperasi Desa Merah Putih</title>
+<title>Koperasi Desa Merah Putih — KDKMP</title>
 <style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
-  body { background:#f4f6f9; color:#333; }
+  /* ===== RESET & VARIABEL ===== */
+  :root {
+    --primary: #d32f2f;
+    --primary-hover: #b71c1c;
+    --bg-body: #f8f9fa;
+    --bg-card: #ffffff;
+    --text-main: #202124;
+    --text-muted: #5f6368;
+    --border: #dadce0;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 24px rgba(211,47,47,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Google Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background:var(--bg-body); color:var(--text-main); line-height:1.6; }
 
-  /* ===== NAVBAR ===== */
-  .navbar {
-    background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08);
-    position:sticky; top:0; z-index:100;
-  }
-  .navbar-inner {
-    max-width:1200px; margin:0 auto; padding:12px 20px;
-    display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
-  }
-  .brand {
-    display:flex; align-items:center; gap:10px;
-    text-decoration:none; color:#c62828; font-weight:700; font-size:1.2rem;
-  }
-  .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
-  .nav-links {
-    display:flex; gap:6px; align-items:center; flex-wrap:wrap;
-  }
-  .nav-links a {
-    text-decoration:none; color:#333; font-weight:600; font-size:0.92rem;
-    padding:8px 14px; border-radius:8px; transition:0.2s;
-  }
-  .nav-links a:hover { color:#c62828; background:#fdeaea; }
-  .nav-links a.active { color:#c62828; background:#fdeaea; }
-  .nav-links a.btn-login {
-    background:#c62828; color:#fff; padding:8px 20px;
-  }
-  .nav-links a.btn-login:hover { background:#a91f1f; color:#fff; }
+  /* ===== NAVBAR (Modern App Style) ===== */
+  .navbar { background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border); }
+  .navbar-inner { max-width:1200px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text-main); font-weight:600; font-size:1.1rem; }
+  .brand img { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+  .nav-links { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { text-decoration:none; color:var(--text-muted); font-weight:500; font-size:0.95rem; padding:8px 16px; border-radius:8px; transition:0.2s; }
+  .nav-links a:hover { color:var(--primary); background:#fce8e6; }
+  .nav-links a.btn-login { background:var(--primary); color:#fff; padding:8px 20px; font-weight:600; }
+  .nav-links a.btn-login:hover { background:var(--primary-hover); }
 
-  /* ===== HERO ===== */
-  .hero {
-    background:linear-gradient(135deg,#c62828,#e53935); color:#fff;
-    padding:60px 20px; text-align:center;
-  }
-  .hero h1 { font-size:2rem; margin-bottom:10px; }
-  .hero p { font-size:1rem; opacity:0.95; margin-bottom:24px; }
-  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
-  .hero-btns a {
-    text-decoration:none; padding:12px 28px; border-radius:10px; font-weight:700;
-    transition:0.2s;
-  }
-  .btn-primary { background:#fff; color:#c62828; }
-  .btn-primary:hover { background:#ffe0e0; }
-  .btn-outline { border:2px solid #fff; color:#fff; }
-  .btn-outline:hover { background:rgba(255,255,255,0.15); }
+  /* ===== HERO SECTION ===== */
+  .hero { padding:80px 24px; text-align:center; background:linear-gradient(135deg, #fff 0%, #fce8e6 100%); border-bottom:1px solid var(--border); }
+  .hero-inner { max-width:800px; margin:0 auto; }
+  .hero h1 { font-size:2.8rem; font-weight:700; color:var(--text-main); margin-bottom:16px; letter-spacing:-0.5px; }
+  .hero p { font-size:1.1rem; color:var(--text-muted); margin-bottom:32px; }
+  .hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:14px 28px; border-radius:100px; font-weight:600; font-size:1rem; text-decoration:none; transition:0.2s; display:inline-block; }
+  .btn-primary { background:var(--primary); color:#fff; box-shadow:0 2px 6px rgba(211,47,47,0.3); }
+  .btn-primary:hover { background:var(--primary-hover); box-shadow:0 4px 12px rgba(211,47,47,0.4); transform:translateY(-1px); }
+  .btn-outline { background:#fff; color:var(--text-main); border:1px solid var(--border); }
+  .btn-outline:hover { background:#f8f9fa; border-color:#bbb; }
 
-  /* ===== SECTION ===== */
-  section { padding:50px 20px; max-width:1200px; margin:0 auto; }
-  section h2 {
-    text-align:center; color:#c62828; margin-bottom:8px; font-size:1.7rem;
-  }
-  .section-sub {
-    text-align:center; color:#777; margin-bottom:35px; font-size:0.95rem;
-  }
+  /* ===== KATEGORI (Bento Grid Style) ===== */
+  .container { max-width:1200px; margin:0 auto; padding:60px 24px; }
+  .section-title { text-align:center; margin-bottom:40px; }
+  .section-title h2 { font-size:1.8rem; color:var(--text-main); font-weight:700; margin-bottom:8px; }
+  .section-title p { color:var(--text-muted); font-size:1rem; }
 
-  /* ===== KATEGORI CARD (gaya Tokopedia) ===== */
-  .kategori-grid {
-    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px;
-  }
-  .kategori-card {
-    background:#fff; border-radius:12px; padding:24px 14px; text-align:center;
-    text-decoration:none; color:#333; box-shadow:0 2px 8px rgba(0,0,0,0.06);
-    transition:0.25s;
-  }
-  .kategori-card:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(198,40,40,0.15); }
-  .kategori-card .kat-label { font-weight:700; font-size:0.95rem; }
-  .kategori-card .kat-desc { font-size:0.78rem; color:#888; margin-top:4px; }
+  .kategori-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:20px; }
+  .kategori-card { background:var(--bg-card); border-radius:var(--radius-lg); padding:32px 24px; text-decoration:none; color:var(--text-main); box-shadow:var(--shadow-sm); transition:0.2s; border:1px solid var(--border); position:relative; overflow:hidden; }
+  .kategori-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-hover); border-color:var(--primary); }
+  .kategori-card .kat-label { font-weight:700; font-size:1.1rem; margin-bottom:8px; color:var(--primary); }
+  .kategori-card .kat-desc { font-size:0.9rem; color:var(--text-muted); line-height:1.5; }
 
-  /* ===== TENTANG / FOTO KDKMP ===== */
-  .tentang-wrap {
-    display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center;
-  }
-  .tentang-foto img {
-    width:100%; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.12);
-    display:block;
-  }
-  .tentang-teks h3 { color:#c62828; font-size:1.4rem; margin-bottom:14px; }
-  .tentang-teks p { line-height:1.7; color:#555; margin-bottom:12px; font-size:0.95rem; }
+  /* ===== TENTANG (Split Layout) ===== */
+  .tentang { background:#fff; border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:60px 24px; }
+  .tentang-wrap { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .tentang-foto img { width:100%; border-radius:var(--radius-lg); box-shadow:var(--shadow-md); display:block; object-fit:cover; }
+  .tentang-teks h3 { font-size:1.6rem; color:var(--text-main); margin-bottom:16px; font-weight:700; }
+  .tentang-teks p { color:var(--text-muted); margin-bottom:16px; font-size:1rem; line-height:1.7; }
 
   /* ===== FOOTER ===== */
-  footer {
-    background:#2c2c2c; color:#ddd; text-align:center; padding:30px 20px; margin-top:20px;
-  }
-  footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:6px; }
-  footer p { font-size:0.88rem; margin:4px 0; }
+  footer { background:#fff; border-top:1px solid var(--border); color:var(--text-muted); text-align:center; padding:32px 24px; }
+  footer .brand-foot { color:var(--primary); font-weight:700; margin-bottom:8px; font-size:1.1rem; }
+  footer p { font-size:0.9rem; margin:4px 0; }
 
   @media (max-width:768px) {
-    .tentang-wrap { grid-template-columns:1fr; }
-    .hero h1 { font-size:1.5rem; }
+    .tentang-wrap { grid-template-columns:1fr; gap:24px; }
+    .hero h1 { font-size:2rem; }
+    .hero { padding:60px 24px; }
     .navbar-inner { justify-content:center; }
   }
 </style>
@@ -107,58 +85,61 @@
   <div class="navbar-inner">
     <a href="index.html" class="brand">
       <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Logo KDKMP">
-      Koperasi Desa Merah Putih
+      KDKMP
     </a>
     <div class="nav-links">
-      <a href="index.html" class="active">Beranda</a>
-      <a href="katalog.html">Katalog</a>
+      <a href="index.html" style="color:var(--primary);">Beranda</a>
+      <a href="katalog.html">Katalog Produk</a>
       <a href="struktur.html">Struktur Pengurus</a>
       <a href="login.html" class="btn-login">Login</a>
     </div>
   </div>
 </div>
 
-<!-- ===== HERO ===== -->
+<!-- ===== HERO SECTION ===== -->
 <div class="hero">
-  <h1>Koperasi Desa Merah Putih</h1>
-  <p>Melayani dengan Hati, Membangun Negeri — Belanja kebutuhan desa lebih mudah & terpercaya.</p>
-  <div class="hero-btns">
-    <a href="katalog.html" class="btn-primary">Lihat Katalog Produk</a>
-    <a href="#tentang" class="btn-outline">Tentang Kami</a>
+  <div class="hero-inner">
+    <h1>Koperasi Desa Merah Putih</h1>
+    <p>Platform digital untuk memenuhi kebutuhan warga desa. Belanja produk berkualitas langsung dari koperasi, dengan harga yang transparan dan terpercaya.</p>
+    <div class="hero-btns">
+      <a href="katalog.html" class="btn btn-primary">Jelajahi Katalog</a>
+      <a href="#tentang" class="btn btn-outline">Pelajari KDKMP</a>
+    </div>
   </div>
 </div>
 
-<!-- ===== KATEGORI ===== -->
-<section>
-  <h2>Jelajahi Kategori</h2>
-  <p class="section-sub">Temukan produk sesuai kebutuhan Anda</p>
+<!-- ===== KATEGORI SECTION ===== -->
+<div class="container">
+  <div class="section-title">
+    <h2>Kategori Produk</h2>
+    <p>Temukan barang berdasarkan rak dan jenisnya</p>
+  </div>
+  
   <div class="kategori-grid">
     <a href="katalog.html?rak=A" class="kategori-card">
       <div class="kat-label">Rak A</div>
-      <div class="kat-desc">Sembako & Kebutuhan Pokok</div>
+      <div class="kat-desc">Sembako, Beras, Minyak, dan Kebutuhan Pokok Sehari-hari</div>
     </a>
     <a href="katalog.html?rak=B" class="kategori-card">
       <div class="kat-label">Rak B</div>
-      <div class="kat-desc">Pertanian & Minuman</div>
+      <div class="kat-desc">Peralatan Pertanian, Pupuk, Benih, dan Minuman</div>
     </a>
     <a href="katalog.html?rak=C" class="kategori-card">
       <div class="kat-label">Rak C</div>
-      <div class="kat-desc">Alat Tulis & Perlengkapan</div>
+      <div class="kat-desc">Alat Tulis Kantor, Buku, dan Perlengkapan Sekolah</div>
     </a>
-    <a href="katalog.html" class="kategori-card">
+    <a href="katalog.html" class="kategori-card" style="background:#fce8e6; border-color:#fad2d0;">
       <div class="kat-label">Semua Produk</div>
-      <div class="kat-desc">Lihat seluruh katalog</div>
+      <div class="kat-desc">Lihat seluruh katalog produk yang tersedia di koperasi</div>
     </a>
   </div>
-</section>
+</div>
 
-<!-- ===== TENTANG + FOTO KDKMP ===== -->
-<section id="tentang">
-  <h2>Tentang KDKMP</h2>
-  <p class="section-sub">Koperasi Desa/Kelurahan Merah Putih</p>
+<!-- ===== TENTANG SECTION ===== -->
+<div class="tentang" id="tentang">
   <div class="tentang-wrap">
     <div class="tentang-foto">
-      <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Foto Ground Breaking KDKMP">
+      <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Ground Breaking KDKMP">
     </div>
     <div class="tentang-teks">
       <h3>Membangun Ekonomi Desa Bersama</h3>
@@ -167,7 +148,7 @@
       <p><strong>Ground Breaking KDKMP</strong> menjadi langkah awal kami dalam membangun fasilitas koperasi yang modern dan terintegrasi.</p>
     </div>
   </div>
-</section>
+</div>
 
 <!-- ===== FOOTER ===== -->
 <footer>
