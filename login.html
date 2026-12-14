@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — KDKMP</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
+
+  .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+  .navbar-inner { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.2rem; }
+  .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+  .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; transition:0.2s; }
+  .nav-links a:hover { color:#c62828; background:#fdeaea; }
+  .nav-links a.active { color:#c62828; background:#fdeaea; }
+  .nav-links a.btn-login { background:#c62828; color:#fff; padding:8px 20px; }
+  .nav-links a.btn-login:hover { background:#a91f1f; color:#fff; }
+
+  .login-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+  .login-card {
+    background:#fff; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.1);
+    padding:40px 36px; width:100%; max-width:400px;
+  }
+  .login-card h2 { text-align:center; color:#c62828; margin-bottom:6px; }
+  .login-card .sub { text-align:center; color:#777; font-size:0.9rem; margin-bottom:28px; }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block; font-weight:600; font-size:0.88rem; margin-bottom:6px; color:#444; }
+  .form-group input {
+    width:100%; padding:12px 14px; border:2px solid #e0e0e0; border-radius:10px;
+    font-size:0.95rem; transition:0.2s; outline:none;
+  }
+  .form-group input:focus { border-color:#c62828; }
+  .btn-submit {
+    width:100%; padding:13px; background:#c62828; color:#fff; border:none;
+    border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; transition:0.2s;
+    margin-top:8px;
+  }
+  .btn-submit:hover { background:#a91f1f; }
+  .pesan { text-align:center; font-size:0.88rem; margin-top:14px; font-weight:600; }
+  .pesan.error { color:#c62828; }
+  .pesan.sukses { color:#2e7d32; }
+  .login-foot { text-align:center; margin-top:20px; font-size:0.85rem; color:#777; }
+  .login-foot a { color:#c62828; font-weight:600; text-decoration:none; }
+
+  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:30px 20px; }
+  footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:6px; }
+  footer p { font-size:0.88rem; margin:4px 0; }
+
+  @media (max-width:768px) { .navbar-inner { justify-content:center; } }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Logo KDKMP">
+      Koperasi Desa Merah Putih
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="struktur.html">Struktur Pengurus</a>
+      <a href="login.html" class="btn-login active">Login</a>
+    </div>
+  </div>
+</div>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <h2>Login Anggota</h2>
+    <p class="sub">Masuk untuk mengakses akun KDKMP Anda</p>
+
+    <form id="form-login">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="nama@email.com" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-submit">Masuk</button>
+      <div class="pesan" id="pesan"></div>
+    </form>
+
+    <div class="login-foot">Belum punya akun? <a href="#">Hubungi pengurus koperasi</a></div>
+  </div>
+</div>
+
+<footer>
+  <p class="brand-foot">Koperasi Desa Merah Putih</p>
+  <p>Kelurahan Merah Putih, Kecamatan Sejahtera, Kabupaten Makmur</p>
+  <p>&copy; 2025 KDKMP. Seluruh hak cipta dilindungi.</p>
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+  // ⚠️ GANTI dengan konfigurasi Firebase proyek Anda
+  const firebaseConfig = {
+    apiKey: "ISI_API_KEY_ANDA",
+    authDomain: "ISI_AUTH_DOMAIN_ANDA",
+    projectId: "ISI_PROJECT_ID_ANDA",
+    storageBucket: "ISI_STORAGE_BUCKET_ANDA",
+    messagingSenderId: "ISI_SENDER_ID_ANDA",
+    appId: "ISI_APP_ID_ANDA"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  const form = document.getElementById("form-login");
+  const pesan = document.getElementById("pesan");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    pesan.className = "pesan";
+    pesan.textContent = "Memproses...";
+
+    try {
+      const userCred = await signInWithEmailAndPassword(auth, email, password);
+      pesan.className = "pesan sukses";
+      pesan.textContent = "Login berhasil! Mengalihkan...";
+      setTimeout(() => { window.location.href = "index.html"; }, 1200);
+    } catch (err) {
+      pesan.className = "pesan error";
+      if (err.code === "auth/invalid-credential" || err.code === "auth/wrong-password") {
+        pesan.textContent = "Email atau password salah.";
+      } else if (err.code === "auth/user-not-found") {
+        pesan.textContent = "Akun tidak ditemukan.";
+      } else {
+        pesan.textContent = "Gagal login: " + err.message;
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
