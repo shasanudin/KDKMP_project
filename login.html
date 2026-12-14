@@ -7,40 +7,33 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
   body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
-
   .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
   .navbar-inner { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.2rem; }
   .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
   .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; transition:0.2s; }
-  .nav-links a:hover { color:#c62828; background:#fdeaea; }
-  .nav-links a.active { color:#c62828; background:#fdeaea; }
+  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; }
+  .nav-links a:hover, .nav-links a.active { color:#c62828; background:#fdeaea; }
   .nav-links a.btn-login { background:#c62828; color:#fff; padding:8px 20px; }
 
   .login-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
   .login-card { background:#fff; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.1); padding:40px 36px; width:100%; max-width:420px; }
   .login-card h2 { text-align:center; color:#c62828; margin-bottom:6px; }
   .login-card .sub { text-align:center; color:#777; font-size:0.9rem; margin-bottom:24px; }
-
   .tab-switch { display:flex; background:#f4f6f9; border-radius:10px; padding:4px; margin-bottom:22px; }
-  .tab-switch button { flex:1; padding:9px; border:none; background:none; border-radius:8px; font-weight:700; cursor:pointer; color:#777; font-family:inherit; transition:0.2s; }
+  .tab-switch button { flex:1; padding:9px; border:none; background:none; border-radius:8px; font-weight:700; cursor:pointer; color:#777; font-family:inherit; }
   .tab-switch button.active { background:#fff; color:#c62828; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
-
   .form-group { margin-bottom:14px; }
   .form-group label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:5px; color:#444; }
-  .form-group input { width:100%; padding:12px 14px; border:2px solid #e0e0e0; border-radius:10px; font-size:0.95rem; outline:none; transition:0.2s; }
+  .form-group input { width:100%; padding:12px 14px; border:2px solid #e0e0e0; border-radius:10px; font-size:0.95rem; outline:none; }
   .form-group input:focus { border-color:#c62828; }
-
-  .btn-submit { width:100%; padding:13px; background:#c62828; color:#fff; border:none; border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; transition:0.2s; margin-top:6px; font-family:inherit; }
+  .btn-submit { width:100%; padding:13px; background:#c62828; color:#fff; border:none; border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; margin-top:6px; font-family:inherit; }
   .btn-submit:hover { background:#a91f1f; }
   .btn-submit:disabled { background:#e0a0a0; cursor:not-allowed; }
-
   .pesan { text-align:center; font-size:0.88rem; margin-top:14px; font-weight:600; min-height:20px; }
   .pesan.error { color:#c62828; }
   .pesan.sukses { color:#2e7d32; }
   .hidden { display:none; }
-
   footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
   footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:4px; }
   @media (max-width:768px) { .navbar-inner { justify-content:center; } }
@@ -73,32 +66,25 @@
       <button id="tab-register" onclick="switchTab('register')">Daftar</button>
     </div>
 
-    <!-- FORM LOGIN -->
     <form id="form-login" autocomplete="on">
-      <div class="form-group">
-        <label>Email</label>
+      <div class="form-group"><label>Email</label>
         <input type="email" id="login-email" placeholder="nama@email.com" required autocomplete="username">
       </div>
-      <div class="form-group">
-        <label>Password</label>
+      <div class="form-group"><label>Password</label>
         <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
       </div>
       <button type="submit" class="btn-submit" id="btn-login">Masuk</button>
       <div class="pesan" id="pesan-login"></div>
     </form>
 
-    <!-- FORM REGISTER -->
-    <form id="form-register" class="hidden" autocomplete="off">
-      <div class="form-group">
-        <label>Nama Lengkap</label>
+    <form id="form-register" class="hidden">
+      <div class="form-group"><label>Nama Lengkap</label>
         <input type="text" id="reg-nama" placeholder="Nama Anda" required>
       </div>
-      <div class="form-group">
-        <label>Email</label>
+      <div class="form-group"><label>Email</label>
         <input type="email" id="reg-email" placeholder="nama@email.com" required autocomplete="username">
       </div>
-      <div class="form-group">
-        <label>Password (min. 6 karakter)</label>
+      <div class="form-group"><label>Password (min. 6 karakter)</label>
         <input type="password" id="reg-password" placeholder="••••••••" required minlength="6" autocomplete="new-password">
       </div>
       <button type="submit" class="btn-submit" id="btn-register">Daftar</button>
@@ -113,43 +99,36 @@
 </footer>
 
 <script type="module">
-  import { auth, getUserProfile } from "./firebase-config.js";
+  import { auth, db, getUserProfile } from "./firebase-config.js";
   import {
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    updateProfile,
-    onAuthStateChanged,
-    signOut
+    signInWithEmailAndPassword, createUserWithEmailAndPassword,
+    updateProfile, onAuthStateChanged, signOut
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-  import { db } from "./firebase-config.js";
 
-  // Flag: true saat form sedang submit manual.
-  // Mencegah onAuthStateChanged ikut redirect & menyebabkan loop.
   let sedangLogin = false;
   let sudahRedirect = false;
 
-  // ===== Sesi sudah ada? Redirect hanya jika role admin/manajer =====
+  // ===== Cek sesi lama: redirect HANYA jika role admin/manajer =====
   onAuthStateChanged(auth, async (user) => {
-    if (!user) return;               // belum login → biarkan form
-    if (sedangLogin) return;         // sedang submit manual → biarkan submit yang urus
-    if (sudahRedirect) return;       // sudah pernah redirect → jangan ulangi
-
+    if (!user) return;
+    if (sedangLogin) return;
+    if (sudahRedirect) return;
     try {
       const profil = await getUserProfile(user);
-      if (profil.role === "admin" || profil.role === "manajer") {
+      if (profil.role === "admin") {
         sudahRedirect = true;
-        window.location.replace(
-          profil.role === "admin" ? "dashboard-admin.html" : "dashboard-manajer.html"
-        );
+        window.location.replace("dashboard-admin.html");
+      } else if (profil.role === "manajer") {
+        sudahRedirect = true;
+        window.location.replace("dashboard-manajer.html");
       }
-      // Anggota: biarkan tetap di halaman login
+      // anggota → tetap di halaman login
     } catch (e) {
       console.warn("Cek sesi gagal:", e.message);
     }
   });
 
-  // ===== Tab switch =====
   window.switchTab = (tab) => {
     const isLogin = tab === "login";
     document.getElementById("tab-login").classList.toggle("active", isLogin);
@@ -158,8 +137,7 @@
     document.getElementById("form-register").classList.toggle("hidden", isLogin);
     document.getElementById("judul").textContent = isLogin ? "Login Anggota" : "Daftar Anggota";
     document.getElementById("subjudul").textContent = isLogin
-      ? "Masuk untuk mengakses akun KDKMP Anda"
-      : "Buat akun baru KDKMP";
+      ? "Masuk untuk mengakses akun KDKMP Anda" : "Buat akun baru KDKMP";
   };
 
   // ===== LOGIN =====
@@ -169,7 +147,6 @@
     const btn   = document.getElementById("btn-login");
     const email = document.getElementById("login-email").value.trim();
     const pass  = document.getElementById("login-password").value;
-
     if (!email || !pass) { pesan.className = "pesan error"; pesan.textContent = "Email & password wajib diisi."; return; }
 
     sedangLogin = true;
@@ -180,24 +157,26 @@
       const cred = await signInWithEmailAndPassword(auth, email, pass);
       const profil = await getUserProfile(cred.user);
 
+      // ⚠️ Tampilkan role untuk debug
+      console.log("LOGIN OK → uid:", cred.user.uid, "role:", profil.role);
+      pesan.className = "pesan sukses";
+      pesan.textContent = `Login berhasil (${profil.role}).`;
+
       if (profil.role === "admin") {
-        pesan.className = "pesan sukses";
-        pesan.textContent = "Login berhasil. Mengalihkan ke Dashboard Admin...";
         sudahRedirect = true;
-        window.location.replace("dashboard-admin.html");
+        pesan.textContent = "Login berhasil (admin). Mengalihkan ke Dashboard Admin...";
+        setTimeout(() => window.location.replace("dashboard-admin.html"), 600);
         return;
       }
       if (profil.role === "manajer") {
-        pesan.className = "pesan sukses";
-        pesan.textContent = "Login berhasil. Mengalihkan ke Dashboard Manajer...";
         sudahRedirect = true;
-        window.location.replace("dashboard-manajer.html");
+        pesan.textContent = "Login berhasil (manajer). Mengalihkan ke Dashboard Manajer...";
+        setTimeout(() => window.location.replace("dashboard-manajer.html"), 600);
         return;
       }
-      // Anggota: sukses login, tetap di halaman dengan info
-      pesan.className = "pesan sukses";
-      pesan.textContent = "Login berhasil. Selamat datang!";
-      setTimeout(() => { window.location.replace("index.html"); }, 800);
+      // Anggota
+      pesan.textContent = `Login berhasil (${profil.role}). Mengalihkan ke Beranda...`;
+      setTimeout(() => window.location.replace("index.html"), 800);
 
     } catch (err) {
       const map = {
@@ -231,14 +210,11 @@
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
       await updateProfile(cred.user, { displayName: nama });
       await setDoc(doc(db, "users", cred.user.uid), {
-        email: cred.user.email,
-        nama,
-        role: "anggota",
+        email: cred.user.email, nama, role: "anggota",
         createdAt: new Date().toISOString()
       });
       pesan.className = "pesan sukses";
       pesan.textContent = "Registrasi berhasil! Silakan login.";
-      // signOut agar tidak auto-redirect; user kembali ke tab login
       await signOut(auth);
       setTimeout(() => {
         switchTab("login");
