@@ -1,29 +1,320 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin — KDKMP</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
+  .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+  .navbar-inner { max-width:1300px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.15rem; }
+  .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
+  .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .nav-links a, .nav-links button { text-decoration:none; color:#333; font-weight:600; font-size:0.9rem; padding:8px 14px; border-radius:8px; transition:0.2s; background:none; border:none; cursor:pointer; font-family:inherit; }
+  .nav-links a:hover, .nav-links button:hover { color:#c62828; background:#fdeaea; }
+  .nav-links .btn-logout { background:#c62828; color:#fff; }
+  .nav-links .btn-logout:hover { background:#a91f1f; color:#fff; }
+  .user-badge { background:#fdeaea; color:#c62828; padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.85rem; }
+  .container { max-width:1300px; margin:0 auto; padding:24px 20px; flex:1; width:100%; }
+  .page-title { color:#c62828; font-size:1.5rem; margin-bottom:6px; }
+  .page-sub { color:#777; font-size:0.9rem; margin-bottom:24px; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:28px; }
+  .stat-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border-left:5px solid #c62828; }
+  .stat-card .label { font-size:0.8rem; color:#888; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; }
+  .stat-card .value { font-size:1.8rem; font-weight:700; color:#c62828; margin-top:6px; }
+  .panel { background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:22px; margin-bottom:24px; }
+  .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+  .panel-head h2 { color:#c62828; font-size:1.15rem; }
+  .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; transition:0.2s; font-family:inherit; }
+  .btn-primary { background:#c62828; color:#fff; }
+  .btn-primary:hover { background:#a91f1f; }
+  .btn-secondary { background:#eee; color:#333; }
+  .btn-secondary:hover { background:#ddd; }
+  .btn-danger { background:#fff; color:#c62828; border:2px solid #c62828; }
+  .btn-danger:hover { background:#c62828; color:#fff; }
+  .btn-sm { padding:5px 12px; font-size:0.8rem; }
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; }
+  th { background:#fdf0f0; color:#c62828; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.4px; }
+  tr:hover td { background:#fafafa; }
+  .table-wrap { overflow-x:auto; }
+  .empty { text-align:center; padding:30px; color:#999; }
+  .loading { text-align:center; padding:30px; color:#888; font-weight:600; }
+  .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
+  .modal-overlay.show { display:flex; }
+  .modal { background:#fff; border-radius:14px; padding:26px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; }
+  .modal h3 { color:#c62828; margin-bottom:18px; }
+  .form-group { margin-bottom:14px; }
+  .form-group label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:5px; color:#444; }
+  .form-group input, .form-group select { width:100%; padding:10px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:0.9rem; outline:none; font-family:inherit; }
+  .form-group input:focus, .form-group select:focus { border-color:#c62828; }
+  .modal-actions { display:flex; gap:10px; margin-top:20px; }
+  .modal-actions .btn { flex:1; }
+  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
+  footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:4px; }
+</style>
+</head>
+<body>
 
-    function isSignedIn() { return request.auth != null; }
-    function role() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+<div class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Logo KDKMP">
+      KDKMP — Admin
+    </a>
+    <div class="nav-links" id="nav-links" style="display:none;">
+      <span class="user-badge" id="user-badge">Memuat...</span>
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="loading" class="loading">Memeriksa akses...</div>
+
+  <div id="content" style="display:none;">
+    <h1 class="page-title">Dashboard Admin</h1>
+    <p class="page-sub">Kelola produk, pengguna, dan seluruh data koperasi.</p>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="label">Total Produk</div><div class="value" id="stat-produk">-</div></div>
+      <div class="stat-card"><div class="label">Total Pengguna</div><div class="value" id="stat-user">-</div></div>
+      <div class="stat-card"><div class="label">Rak Terisi</div><div class="value" id="stat-rak">-</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Kelola Produk</h2>
+        <button class="btn btn-primary" onclick="bukaModalTambah()">+ Tambah Produk</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Nama</th><th>Rak</th><th>Baris</th><th>Jenis</th><th>Harga</th><th>Aksi</th></tr></thead>
+          <tbody id="tbody-produk"><tr><td colspan="6" class="empty">Memuat produk...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>Kelola Pengguna</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Email</th><th>Nama</th><th>Role</th><th>Terdaftar</th><th>Aksi</th></tr></thead>
+          <tbody id="tbody-user"><tr><td colspan="5" class="empty">Memuat pengguna...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-produk">
+  <div class="modal">
+    <h3 id="modal-title">Tambah Produk</h3>
+    <input type="hidden" id="f-id">
+    <div class="form-group"><label>Nama Produk</label><input type="text" id="f-nama" placeholder="cth: Beras Premium 5 kg"></div>
+    <div class="form-group"><label>Rak</label>
+      <select id="f-rak">
+        <option value="A">Rak A — Sembako</option>
+        <option value="B">Rak B — Pertanian & Minuman</option>
+        <option value="C">Rak C — Alat Tulis</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Baris</label><input type="text" id="f-baris" placeholder="cth: 1"></div>
+    <div class="form-group"><label>Jenis</label><input type="text" id="f-jenis" placeholder="cth: Sembako"></div>
+    <div class="form-group"><label>Harga (Rp)</label><input type="number" id="f-harga" placeholder="cth: 65000"></div>
+    <div class="form-group"><label>URL Foto (opsional)</label><input type="text" id="f-foto" placeholder="https://..."></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="tutupModal()">Batal</button>
+      <button class="btn btn-primary" id="btn-simpan" onclick="simpanProduk()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p class="brand-foot">Koperasi Desa Merah Putih</p>
+  <p>&copy; 2025 KDKMP. Dashboard Admin.</p>
+</footer>
+
+<script type="module">
+  import { auth, db, getUserProfile } from "./firebase-config.js";
+  import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+  import {
+    collection, getDocs, doc, addDoc, updateDoc, deleteDoc
+  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+  let currentUser = null;
+  let produkList = [];
+  let userList = [];
+
+  onAuthStateChanged(auth, async (user) => {
+    const loading = document.getElementById("loading");
+    const content = document.getElementById("content");
+    const navLinks = document.getElementById("nav-links");
+
+    if (!user) {
+      loading.innerHTML = "Anda belum login. <a href='login.html' style='color:#c62828;font-weight:700'>Login di sini</a>";
+      return;
     }
-    function isAdmin()   { return isSignedIn() && role() == 'admin'; }
-    function isManajer() { return isSignedIn() && role() == 'manajer'; }
 
-    match /users/{uid} {
-      // User bisa baca profilnya sendiri, admin bisa baca semua
-      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
-      // User baru bisa membuat profilnya sendiri saat registrasi (role harus 'anggota')
-      allow create: if isSignedIn() && request.auth.uid == uid
-                    && request.resource.data.role == 'anggota';
-      // Hanya admin yang boleh ubah role/nama
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+    try {
+      const profil = await getUserProfile(user);
+      if (profil.role !== "admin") {
+        loading.innerHTML = `Akses ditolak (role: <b>${profil.role}</b>). Hanya Admin.<br>
+          <a href='index.html' style='color:#c62828;font-weight:700'>Beranda</a> |
+          <a href='login.html' style='color:#c62828;font-weight:700'>Login ulang</a>`;
+        return;
+      }
+      currentUser = user;
+      document.getElementById("user-badge").textContent = `${profil.nama} (admin)`;
+      navLinks.style.display = "flex";
+      loading.style.display = "none";
+      content.style.display = "block";
+      await muatSemuaData();
+    } catch (err) {
+      loading.textContent = "Gagal memuat profil: " + err.message;
     }
+  });
 
-    match /produk/{doc} {
-      allow read: if true;
-      allow create, delete: if isAdmin();
-      allow update: if isAdmin() || isManajer();
+  async function muatSemuaData() {
+    await Promise.all([muatProduk(), muatUser()]);
+  }
+
+  async function muatProduk() {
+    const tbody = document.getElementById("tbody-produk");
+    try {
+      const snap = await getDocs(collection(db, "produk"));
+      produkList = [];
+      snap.forEach(d => produkList.push({ id: d.id, ...d.data() }));
+      document.getElementById("stat-produk").textContent = produkList.length;
+      document.getElementById("stat-rak").textContent = new Set(produkList.map(p => p.rak)).size;
+      if (produkList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">Belum ada produk.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = produkList.map(p => `
+        <tr>
+          <td>${p.nama || "-"}</td>
+          <td>${p.rak || "-"}</td>
+          <td>${p.baris || "-"}</td>
+          <td>${p.jenis || "-"}</td>
+          <td>Rp ${Number(p.harga || 0).toLocaleString("id-ID")}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="editProduk('${p.id}')">Edit</button>
+            <button class="btn btn-danger btn-sm" onclick="hapusProduk('${p.id}')">Hapus</button>
+          </td>
+        </tr>
+      `).join("");
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty">Gagal: ${err.message}</td></tr>`;
     }
   }
-}
+
+  window.bukaModalTambah = () => {
+    document.getElementById("modal-title").textContent = "Tambah Produk";
+    ["f-id","f-nama","f-baris","f-jenis","f-harga","f-foto"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("f-rak").value = "A";
+    document.getElementById("modal-produk").classList.add("show");
+  };
+
+  window.editProduk = (id) => {
+    const p = produkList.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById("modal-title").textContent = "Edit Produk";
+    document.getElementById("f-id").value = id;
+    document.getElementById("f-nama").value = p.nama || "";
+    document.getElementById("f-rak").value = p.rak || "A";
+    document.getElementById("f-baris").value = p.baris || "";
+    document.getElementById("f-jenis").value = p.jenis || "";
+    document.getElementById("f-harga").value = p.harga || "";
+    document.getElementById("f-foto").value = p.foto || "";
+    document.getElementById("modal-produk").classList.add("show");
+  };
+
+  window.tutupModal = () => document.getElementById("modal-produk").classList.remove("show");
+
+  window.simpanProduk = async () => {
+    const id = document.getElementById("f-id").value;
+    const data = {
+      nama: document.getElementById("f-nama").value.trim(),
+      rak: document.getElementById("f-rak").value,
+      baris: document.getElementById("f-baris").value.trim(),
+      jenis: document.getElementById("f-jenis").value.trim(),
+      harga: Number(document.getElementById("f-harga").value) || 0,
+      foto: document.getElementById("f-foto").value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+    if (!data.nama) { alert("Nama produk wajib diisi."); return; }
+    const btn = document.getElementById("btn-simpan");
+    btn.disabled = true; btn.textContent = "Menyimpan...";
+    try {
+      if (id) await updateDoc(doc(db, "produk", id), data);
+      else     await addDoc(collection(db, "produk"), { ...data, createdAt: new Date().toISOString() });
+      tutupModal();
+      await muatProduk();
+    } catch (err) {
+      alert("Gagal menyimpan: " + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Simpan";
+    }
+  };
+
+  window.hapusProduk = async (id) => {
+    if (!confirm("Yakin menghapus produk ini?")) return;
+    try {
+      await deleteDoc(doc(db, "produk", id));
+      await muatProduk();
+    } catch (err) {
+      alert("Gagal menghapus: " + err.message);
+    }
+  };
+
+  async function muatUser() {
+    const tbody = document.getElementById("tbody-user");
+    try {
+      const snap = await getDocs(collection(db, "users"));
+      userList = [];
+      snap.forEach(d => userList.push({ id: d.id, ...d.data() }));
+      document.getElementById("stat-user").textContent = userList.length;
+      if (userList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty">Belum ada data pengguna.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = userList.map(u => `
+        <tr>
+          <td>${u.email || "-"}</td>
+          <td>${u.nama || "-"}</td>
+          <td><b style="color:${u.role === 'admin' ? '#c62828' : (u.role === 'manajer' ? '#1565c0' : '#666')}">${u.role || "anggota"}</b></td>
+          <td>${u.createdAt ? new Date(u.createdAt).toLocaleDateString("id-ID") : "-"}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="ubahRole('${u.id}', 'admin')">Admin</button>
+            <button class="btn btn-secondary btn-sm" onclick="ubahRole('${u.id}', 'manajer')">Manajer</button>
+            <button class="btn btn-secondary btn-sm" onclick="ubahRole('${u.id}', 'anggota')">Anggota</button>
+          </td>
+        </tr>
+      `).join("");
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty">Gagal: ${err.message}</td></tr>`;
+    }
+  }
+
+  window.ubahRole = async (uid, role) => {
+    try {
+      await updateDoc(doc(db, "users", uid), { role });
+      await muatUser();
+    } catch (err) {
+      alert("Gagal mengubah role: " + err.message);
+    }
+  };
+
+  window.logout = async () => {
+    await signOut(auth);
+    window.location.replace("login.html");
+  };
+</script>
+
+</body>
+</html>
