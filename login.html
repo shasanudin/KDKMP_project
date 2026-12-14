@@ -98,22 +98,28 @@
 </footer>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-
-  // ⚠️ GANTI dengan konfigurasi Firebase proyek Anda
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "firebase/app";
+  import { getAnalytics } from "firebase/analytics";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+  
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
   const firebaseConfig = {
-    apiKey: "ISI_API_KEY_ANDA",
-    authDomain: "ISI_AUTH_DOMAIN_ANDA",
-    projectId: "ISI_PROJECT_ID_ANDA",
-    storageBucket: "ISI_STORAGE_BUCKET_ANDA",
-    messagingSenderId: "ISI_SENDER_ID_ANDA",
-    appId: "ISI_APP_ID_ANDA"
+    apiKey: "AIzaSyDsbQ3b_V7dnJnWxREQ8WRdd-JG71PxTOU",
+    authDomain: "kdkmp-f5e2c.firebaseapp.com",
+    projectId: "kdkmp-f5e2c",
+    storageBucket: "kdkmp-f5e2c.firebasestorage.app",
+    messagingSenderId: "179996552043",
+    appId: "1:179996552043:web:ce8f85b2e685c929b07a2e",
+    measurementId: "G-RF29CM6XJ3"
   };
-
+  
+  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-
+  const analytics = getAnalytics(app);
+ 
   const form = document.getElementById("form-login");
   const pesan = document.getElementById("pesan");
 
