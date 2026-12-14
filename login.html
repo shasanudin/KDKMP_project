@@ -34,6 +34,7 @@
   .pesan.error { color:#c62828; }
   .pesan.sukses { color:#2e7d32; }
   .hidden { display:none; }
+  .info-box { background:#fdf0f0; border-left:4px solid #c62828; padding:10px 14px; border-radius:8px; font-size:0.8rem; color:#c62828; margin-bottom:14px; }
   footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
   footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:4px; }
   @media (max-width:768px) { .navbar-inner { justify-content:center; } }
@@ -67,6 +68,11 @@
     </div>
 
     <form id="form-login" autocomplete="on">
+      <div class="info-box">
+        <b>Akun demo:</b><br>
+        Admin: admin@kdkmp.id<br>
+        Manajer: manajer@kdkmp.id
+      </div>
       <div class="form-group"><label>Email</label>
         <input type="email" id="login-email" placeholder="nama@email.com" required autocomplete="username">
       </div>
@@ -106,6 +112,36 @@
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
+  // ============================================================
+  // 🔑 PEMETAAN UID → ROLE (sumber kebenaran utama)
+  // ============================================================
+  const UID_ROLE_MAP = {
+    "0Rcrzxm05dND7c3VmLMoNM9cLZC2": "admin",    // admin@kdkmp.id
+    "BSVJ8dKUi0M7r4hVOuQyud1KJL33": "manajer"   // manajer@kdkmp.id
+  };
+
+  /**
+   * Tentukan role final user:
+   * 1. Cek UID_ROLE_MAP → prioritas utama
+   * 2. Jika tidak ada, baca dari Firestore users/{uid}
+   * 3. Fallback: "anggota"
+   */
+  async function resolveRole(user) {
+    const uid = user.uid;
+    if (UID_ROLE_MAP[uid]) {
+      console.log(`[resolveRole] UID ${uid} → role dari MAP: ${UID_ROLE_MAP[uid]}`);
+      return UID_ROLE_MAP[uid];
+    }
+    try {
+      const profil = await getUserProfile(user);
+      console.log(`[resolveRole] UID ${uid} → role dari Firestore: ${profil.role}`);
+      return profil.role || "anggota";
+    } catch (e) {
+      console.warn("[resolveRole] Fallback ke anggota:", e.message);
+      return "anggota";
+    }
+  }
+
   let sedangLogin = false;
   let sudahRedirect = false;
 
@@ -114,19 +150,16 @@
     if (!user) return;
     if (sedangLogin) return;
     if (sudahRedirect) return;
-    try {
-      const profil = await getUserProfile(user);
-      if (profil.role === "admin") {
-        sudahRedirect = true;
-        window.location.replace("dashboard-admin.html");
-      } else if (profil.role === "manajer") {
-        sudahRedirect = true;
-        window.location.replace("dashboard-manajer.html");
-      }
-      // anggota → tetap di halaman login
-    } catch (e) {
-      console.warn("Cek sesi gagal:", e.message);
+
+    const role = await resolveRole(user);
+    if (role === "admin") {
+      sudahRedirect = true;
+      window.location.replace("dashboard-admin.html");
+    } else if (role === "manajer") {
+      sudahRedirect = true;
+      window.location.replace("dashboard-manajer.html");
     }
+    // anggota → biarkan di halaman login
   });
 
   window.switchTab = (tab) => {
@@ -155,27 +188,33 @@
 
     try {
       const cred = await signInWithEmailAndPassword(auth, email, pass);
-      const profil = await getUserProfile(cred.user);
+      const user = cred.user;
 
-      // ⚠️ Tampilkan role untuk debug
-      console.log("LOGIN OK → uid:", cred.user.uid, "role:", profil.role);
-      pesan.className = "pesan sukses";
-      pesan.textContent = `Login berhasil (${profil.role}).`;
+      // 🔑 Tentukan role berdasarkan UID map / Firestore
+      const role = await resolveRole(user);
 
-      if (profil.role === "admin") {
+      console.log("=== LOGIN BERHASIL ===");
+      console.log("UID  :", user.uid);
+      console.log("Email:", user.email);
+      console.log("Role :", role);
+
+      if (role === "admin") {
         sudahRedirect = true;
+        pesan.className = "pesan sukses";
         pesan.textContent = "Login berhasil (admin). Mengalihkan ke Dashboard Admin...";
         setTimeout(() => window.location.replace("dashboard-admin.html"), 600);
         return;
       }
-      if (profil.role === "manajer") {
+      if (role === "manajer") {
         sudahRedirect = true;
+        pesan.className = "pesan sukses";
         pesan.textContent = "Login berhasil (manajer). Mengalihkan ke Dashboard Manajer...";
         setTimeout(() => window.location.replace("dashboard-manajer.html"), 600);
         return;
       }
       // Anggota
-      pesan.textContent = `Login berhasil (${profil.role}). Mengalihkan ke Beranda...`;
+      pesan.className = "pesan sukses";
+      pesan.textContent = `Login berhasil (${role}). Mengalihkan ke Beranda...`;
       setTimeout(() => window.location.replace("index.html"), 800);
 
     } catch (err) {
