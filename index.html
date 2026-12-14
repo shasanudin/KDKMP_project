@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koperasi Desa Merah Putih - Katalog Produk</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, #c62828, #e53935);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin-top: 5px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* ===== NAVIGASI ===== */
+        nav {
+            background-color: #fff;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 12px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #c62828;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #c62828;
+            color: white;
+        }
+
+        /* ===== SECTION UMUM ===== */
+        section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            text-align: center;
+            color: #c62828;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        section h2::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: #c62828;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* ===== STRUKTUR KOPERASI ===== */
+        .struktur-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .struktur-card {
+            background: white;
+            padding: 14px 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+            border-left: 6px solid #c62828;
+            font-weight: 600;
+            min-width: 260px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .struktur-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .struktur-card span {
+            display: block;
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .garis-vertikal {
+            width: 2px;
+            height: 20px;
+            background-color: #c62828;
+        }
+
+        /* ===== KATALOG PRODUK ===== */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 2px solid #c62828;
+            color: #c62828;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #c62828;
+            color: white;
+        }
+
+        .rak-container {
+            margin-bottom: 45px;
+        }
+
+        .rak-title {
+            background: #c62828;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+
+        .produk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .produk-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .produk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .produk-img {
+            height: 150px;
+            background: linear-gradient(135deg, #ffe0e0, #ffcdcd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .produk-info {
+            padding: 14px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .produk-info h4 {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: #222;
+        }
+
+        .produk-info .kategori {
+            font-size: 0.75rem;
+            color: #c62828;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .produk-info .harga {
+            margin-top: auto;
+            padding-top: 10px;
+            font-weight: 700;
+            color: #c62828;
+            font-size: 1.05rem;
+        }
+
+        .produk-info .rak-label {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 2px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #2c2c2c;
+            color: #ddd;
+            text-align: center;
+            padding: 25px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin: 4px 0;
+        }
+
+        footer .brand {
+            color: #e53935;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            nav { gap: 10px; }
+            nav a { font-size: 0.85rem; padding: 5px 10px; }
+            section h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <h1>🏪 Koperasi Desa Merah Putih</h1>
+        <p>Kelurahan Merah Putih &mdash; Melayani dengan Hati, Membangun Negeri</p>
+    </header>
+
+    <!-- ===== NAVIGASI ===== -->
+    <nav>
+        <a href="#struktur">Struktur Koperasi</a>
+        <a href="#katalog">Katalog Produk</a>
+        <a href="#rak-a">Rak A</a>
+        <a href="#rak-b">Rak B</a>
+        <a href="#rak-c">Rak C</a>
+    </nav>
+
+    <!-- ===== STRUKTUR KOPERASI ===== -->
+    <section id="struktur">
+        <h2>Struktur Organisasi Koperasi</h2>
+        <div class="struktur-container">
+            <div class="struktur-card">
+                Rapat Anggota
+                <span>Kekuasaan Tertinggi</span>
+            </div>
+            <div class="garis-vertikal"></div>
+            <div class="struktur-card">
+                Pengurus Koperasi
+                <span>Ketua: Bpk. Ahmad Subarjo</span>
+                <span>Sekretaris: Ibu Siti Rahayu</span>
+                <span>Bendahara: Ibu Dewi Lestari</span>
+            </div>
+            <div class="garis-vertikal"></div>
+            <div class="struktur-card">
+                Pengawas
+                <span>Ketua Pengawas: Bpk. Hendra Wijaya</span>
+                <span>Anggota: Ibu Ratna Sari</span>
+            </div>
+            <div class="garis-vertikal"></div>
+            <div class="struktur-card">
+                Manajer / Pengelola
+                <span>Manajer Unit Usaha: Bpk. Rudi Hartono</span>
+            </div>
+            <div class="garis-vertikal"></div>
+            <div class="struktur-card">
+                Unit Usaha
+                <span>Unit Sembako &middot; Unit Pertanian &middot; Unit Alat Tulis</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== KATALOG PRODUK ===== -->
+    <section id="katalog">
+        <h2>Katalog Produk</h2>
+
+        <!-- Filter jenis barang -->
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProduk('semua', this)">Semua</button>
+            <button class="filter-btn" onclick="filterProduk('sembako', this)">Sembako</button>
+            <button class="filter-btn" onclick="filterProduk('pertanian', this)">Pertanian</button>
+            <button class="filter-btn" onclick="filterProduk('atk', this)">Alat Tulis</button>
+            <button class="filter-btn" onclick="filterProduk('minuman', this)">Minuman</button>
+        </div>
+
+        <!-- ===== RAK A : SEMBAKO ===== -->
+        <div class="rak-container" id="rak-a" data-rak="A">
+            <h3 class="rak-title">📦 Rak A — Sembako &amp; Kebutuhan Pokok</h3>
+            <div class="produk-grid">
+                <div class="produk-card" data-jenis="sembako">
+                    <div class="produk-img">🍚</div>
+                    <div class="produk-info">
+                        <span class="kategori">Sembako</span>
+                        <h4>Beras Premium 5 kg</h4>
+                        <div class="harga">Rp 65.000</div>
+                        <div class="rak-label">Rak A - Baris 1</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="sembako">
+                    <div class="produk-img">🛢️</div>
+                    <div class="produk-info">
+                        <span class="kategori">Sembako</span>
+                        <h4>Minyak Goreng 1 L</h4>
+                        <div class="harga">Rp 17.500</div>
+                        <div class="rak-label">Rak A - Baris 1</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="sembako">
+                    <div class="produk-img">🍬</div>
+                    <div class="produk-info">
+                        <span class="kategori">Sembako</span>
+                        <h4>Gula Pasir 1 kg</h4>
+                        <div class="harga">Rp 15.000</div>
+                        <div class="rak-label">Rak A - Baris 2</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="sembako">
+                    <div class="produk-img">🥚</div>
+                    <div class="produk-info">
+                        <span class="kategori">Sembako</span>
+                        <h4>Telur Ayam 1 kg</h4>
+                        <div class="harga">Rp 28.000</div>
+                        <div class="rak-label">Rak A - Baris 2</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="sembako">
+                    <div class="produk-img">🥛</div>
+                    <div class="produk-info">
+                        <span class="kategori">Sembako</span>
+                        <h4>Susu Bubuk 400 g</h4>
+                        <div class="harga">Rp 42.000</div>
+                        <div class="rak-label">Rak A - Baris 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RAK B : PERTANIAN & MINUMAN ===== -->
+        <div class="rak-container" id="rak-b" data-rak="B">
+            <h3 class="rak-title">🌾 Rak B — Pertanian &amp; Minuman</h3>
+            <div class="produk-grid">
+                <div class="produk-card" data-jenis="pertanian">
+                    <div class="produk-img">🌱</div>
+                    <div class="produk-info">
+                        <span class="kategori">Pertanian</span>
+                        <h4>Benih Padi Unggul 1 kg</h4>
+                        <div class="harga">Rp 35.000</div>
+                        <div class="rak-label">Rak B - Baris 1</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="pertanian">
+                    <div class="produk-img">🧪</div>
+                    <div class="produk-info">
+                        <span class="kategori">Pertanian</span>
+                        <h4>Pupuk Urea 5 kg</h4>
+                        <div class="harga">Rp 45.000</div>
+                        <div class="rak-label">Rak B - Baris 1</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="pertanian">
+                    <div class="produk-img">🚿</div>
+                    <div class="produk-info">
+                        <span class="kategori">Pertanian</span>
+                        <h4>Sprayer Pertanian 5 L</h4>
+                        <div class="harga">Rp 125.000</div>
+                        <div class="rak-label">Rak B - Baris 2</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="minuman">
+                    <div class="produk-img">💧</div>
+                    <div class="produk-info">
+                        <span class="kategori">Minuman</span>
+                        <h4>Air Mineral 600 ml</h4>
+                        <div class="harga">Rp 3.500</div>
+                        <div class="rak-label">Rak B - Baris 3</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="minuman">
+                    <div class="produk-img">🍵</div>
+                    <div class="produk-info">
+                        <span class="kategori">Minuman</span>
+                        <h4>Teh Kemasan 350 ml</h4>
+                        <div class="harga">Rp 5.000</div>
+                        <div class="rak-label">Rak B - Baris 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== RAK C : ALAT TULIS ===== -->
+        <div class="rak-container" id="rak-c" data-rak="C">
+            <h3 class="rak-title">✏️ Rak C — Alat Tulis &amp; Perlengkapan</h3>
+            <div class="produk-grid">
+                <div class="produk-card" data-jenis="atk">
+                    <div class="produk-img">📓</div>
+                    <div class="produk-info">
+                        <span class="kategori">Alat Tulis</span>
+                        <h4>Buku Tulis 38 Lembar</h4>
+                        <div class="harga">Rp 4.500</div>
+                        <div class="rak-label">Rak C - Baris 1</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="atk">
+                    <div class="produk-img">🖊️</div>
+                    <div class="produk-info">
+                        <span class="kategori">Alat Tulis</span>
+                        <h4>Pulpen Hitam (pack isi 12)</h4>
+                        <div class="harga">Rp 18.000</div>
+                        <div class="rak-label">Rak C - Baris 1</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="atk">
+                    <div class="produk-img">✏️</div>
+                    <div class="produk-info">
+                        <span class="kategori">Alat Tulis</span>
+                        <h4>Pensil 2B (pack isi 12)</h4>
+                        <div class="harga">Rp 15.000</div>
+                        <div class="rak-label">Rak C - Baris 2</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="atk">
+                    <div class="produk-img">📐</div>
+                    <div class="produk-info">
+                        <span class="kategori">Alat Tulis</span>
+                        <h4>Penggaris 30 cm</h4>
+                        <div class="harga">Rp 3.000</div>
+                        <div class="rak-label">Rak C - Baris 2</div>
+                    </div>
+                </div>
+                <div class="produk-card" data-jenis="atk">
+                    <div class="produk-img">🎨</div>
+                    <div class="produk-info">
+                        <span class="kategori">Alat Tulis</span>
+                        <h4>Pewarna Crayon 12 Warna</h4>
+                        <div class="harga">Rp 22.000</div>
+                        <div class="rak-label">Rak C - Baris 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p class="brand">Koperasi Desa Merah Putih</p>
+        <p>Kelurahan Merah Putih, Kecamatan Sejahtera, Kabupaten Makmur</p>
+        <p>&copy; 2025 Koperasi Desa Merah Putih. Seluruh hak cipta dilindungi.</p>
+    </footer>
+
+    <script>
+        // Fungsi filter produk berdasarkan jenis barang
+        function filterProduk(jenis, btn) {
+            // Update tombol aktif
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Tampilkan / sembunyikan kartu produk
+            document.querySelectorAll('.produk-card').forEach(card => {
+                if (jenis === 'semua' || card.dataset.jenis === jenis) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Sembunyikan rak yang tidak memiliki produk terlihat
+            document.querySelectorAll('.rak-container').forEach(rak => {
+                const visibleCards = rak.querySelectorAll('.produk-card:not([style*="display: none"])');
+                rak.style.display = visibleCards.length > 0 ? 'block' : 'none';
+            });
+        }
+    </script>
+
+</body>
+</html>
