@@ -1,7 +1,4 @@
 // firebase-config.js
-// Proyek Firebase: kdkmp-f5e2c
-// Semua halaman mengimpor dari file ini.
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
@@ -27,9 +24,7 @@ export { analytics };
 
 /**
  * Ambil profil user dari users/{uid}.
- * - Jika dokumen ada → kembalikan data.
- * - Jika tidak ada → buat dokumen default role "anggota".
- * - Jika gagal baca (permissions) → kembalikan profil minimal dari Auth (TIDAK throw).
+ * PENTING: tidak pernah throw. Jika gagal baca → fallback role "anggota".
  */
 export async function getUserProfile(user) {
   if (!user) return null;
@@ -46,7 +41,7 @@ export async function getUserProfile(user) {
       const data = snap.data();
       return { uid: user.uid, email: user.email, ...data, role: data.role || "anggota" };
     }
-    // Dokumen belum ada → buat
+    // Dokumen belum ada → buat default anggota
     const profil = {
       email: fallback.email,
       nama: fallback.nama,
@@ -56,14 +51,17 @@ export async function getUserProfile(user) {
     await setDoc(ref, profil);
     return { uid: user.uid, ...profil };
   } catch (err) {
-    console.warn("getUserProfile gagal baca Firestore:", err.message);
-    return fallback; // jangan throw, agar login tidak macet
+    console.warn("getUserProfile gagal baca Firestore:", err.code, err.message);
+    return fallback;
   }
 }
 
-/** Redirect sesuai role — HANYA untuk admin/manajer. Anggota dibiarkan. */
+/**
+ * Redirect HANYA jika role admin/manajer.
+ * Return true jika redirect dilakukan.
+ */
 export function redirectByRole(role) {
-  if (role === "admin")        { window.location.replace("dashboard-admin.html"); return true; }
-  if (role === "manajer")      { window.location.replace("dashboard-manajer.html"); return true; }
-  return false; // anggota: tidak redirect paksa
+  if (role === "admin")   { window.location.replace("dashboard-admin.html");   return true; }
+  if (role === "manajer") { window.location.replace("dashboard-manajer.html"); return true; }
+  return false;
 }
