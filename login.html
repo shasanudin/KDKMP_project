@@ -7,34 +7,38 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
   body { background:#f4f6f9; color:#333; min-height:100vh; display:flex; flex-direction:column; }
+
   .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
   .navbar-inner { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.2rem; }
   .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
   .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; }
-  .nav-links a:hover, .nav-links a.active { color:#c62828; background:#fdeaea; }
+  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; transition:0.2s; }
+  .nav-links a:hover { color:#c62828; background:#fdeaea; }
+  .nav-links a.active { color:#c62828; background:#fdeaea; }
   .nav-links a.btn-login { background:#c62828; color:#fff; padding:8px 20px; }
 
   .login-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
   .login-card { background:#fff; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.1); padding:40px 36px; width:100%; max-width:420px; }
   .login-card h2 { text-align:center; color:#c62828; margin-bottom:6px; }
-  .login-card .sub { text-align:center; color:#777; font-size:0.9rem; margin-bottom:24px; }
-  .tab-switch { display:flex; background:#f4f6f9; border-radius:10px; padding:4px; margin-bottom:22px; }
-  .tab-switch button { flex:1; padding:9px; border:none; background:none; border-radius:8px; font-weight:700; cursor:pointer; color:#777; font-family:inherit; }
-  .tab-switch button.active { background:#fff; color:#c62828; box-shadow:0 2px 6px rgba(0,0,0,0.08); }
-  .form-group { margin-bottom:14px; }
-  .form-group label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:5px; color:#444; }
-  .form-group input { width:100%; padding:12px 14px; border:2px solid #e0e0e0; border-radius:10px; font-size:0.95rem; outline:none; }
+  .login-card .sub { text-align:center; color:#777; font-size:0.9rem; margin-bottom:26px; }
+
+  .form-group { margin-bottom:16px; }
+  .form-group label { display:block; font-weight:600; font-size:0.85rem; margin-bottom:6px; color:#444; }
+  .form-group input { width:100%; padding:12px 14px; border:2px solid #e0e0e0; border-radius:10px; font-size:0.95rem; outline:none; transition:0.2s; }
   .form-group input:focus { border-color:#c62828; }
-  .btn-submit { width:100%; padding:13px; background:#c62828; color:#fff; border:none; border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; margin-top:6px; font-family:inherit; }
+
+  .btn-submit { width:100%; padding:13px; background:#c62828; color:#fff; border:none; border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; transition:0.2s; font-family:inherit; margin-top:4px; }
   .btn-submit:hover { background:#a91f1f; }
   .btn-submit:disabled { background:#e0a0a0; cursor:not-allowed; }
+
   .pesan { text-align:center; font-size:0.88rem; margin-top:14px; font-weight:600; min-height:20px; }
   .pesan.error { color:#c62828; }
   .pesan.sukses { color:#2e7d32; }
-  .hidden { display:none; }
-  .info-box { background:#fdf0f0; border-left:4px solid #c62828; padding:10px 14px; border-radius:8px; font-size:0.8rem; color:#c62828; margin-bottom:14px; }
+
+  .login-foot { text-align:center; margin-top:22px; font-size:0.82rem; color:#888; line-height:1.6; }
+  .login-foot b { color:#c62828; }
+
   footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px 20px; font-size:0.85rem; }
   footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:4px; }
   @media (max-width:768px) { .navbar-inner { justify-content:center; } }
@@ -59,43 +63,27 @@
 
 <div class="login-wrap">
   <div class="login-card">
-    <h2 id="judul">Login Anggota</h2>
-    <p class="sub" id="subjudul">Masuk untuk mengakses akun KDKMP Anda</p>
-
-    <div class="tab-switch">
-      <button id="tab-login" class="active" onclick="switchTab('login')">Masuk</button>
-      <button id="tab-register" onclick="switchTab('register')">Daftar</button>
-    </div>
+    <h2>Login Anggota</h2>
+    <p class="sub">Masuk untuk mengakses akun KDKMP Anda</p>
 
     <form id="form-login" autocomplete="on">
-      <div class="info-box">
-        <b>Akun demo:</b><br>
-        Admin: admin@kdkmp.id<br>
-        Manajer: manajer@kdkmp.id
-      </div>
-      <div class="form-group"><label>Email</label>
+      <div class="form-group">
+        <label for="login-email">Email</label>
         <input type="email" id="login-email" placeholder="nama@email.com" required autocomplete="username">
       </div>
-      <div class="form-group"><label>Password</label>
+      <div class="form-group">
+        <label for="login-password">Password</label>
         <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password">
       </div>
       <button type="submit" class="btn-submit" id="btn-login">Masuk</button>
       <div class="pesan" id="pesan-login"></div>
     </form>
 
-    <form id="form-register" class="hidden">
-      <div class="form-group"><label>Nama Lengkap</label>
-        <input type="text" id="reg-nama" placeholder="Nama Anda" required>
-      </div>
-      <div class="form-group"><label>Email</label>
-        <input type="email" id="reg-email" placeholder="nama@email.com" required autocomplete="username">
-      </div>
-      <div class="form-group"><label>Password (min. 6 karakter)</label>
-        <input type="password" id="reg-password" placeholder="••••••••" required minlength="6" autocomplete="new-password">
-      </div>
-      <button type="submit" class="btn-submit" id="btn-register">Daftar</button>
-      <div class="pesan" id="pesan-register"></div>
-    </form>
+    <div class="login-foot">
+      Belum memiliki akun?<br>
+      Hubungi pengurus koperasi untuk pendaftaran akun.<br>
+      <b>Admin:</b> admin@kdkmp.id &nbsp;|&nbsp; <b>Manajer:</b> manajer@kdkmp.id
+    </div>
   </div>
 </div>
 
@@ -105,44 +93,14 @@
 </footer>
 
 <script type="module">
-  import { auth, db, getUserProfile } from "./firebase-config.js";
+  import { auth, resolveRole } from "./firebase-config.js";
   import {
-    signInWithEmailAndPassword, createUserWithEmailAndPassword,
-    updateProfile, onAuthStateChanged, signOut
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import { doc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  // ============================================================
-  // 🔑 PEMETAAN UID → ROLE (sumber kebenaran utama)
-  // ============================================================
-  const UID_ROLE_MAP = {
-    "0Rcrzxm05dND7c3VmLMoNM9cLZC2": "admin",    // admin@kdkmp.id
-    "BSVJ8dKUi0M7r4hVOuQyud1KJL33": "manajer"   // manajer@kdkmp.id
-  };
-
-  /**
-   * Tentukan role final user:
-   * 1. Cek UID_ROLE_MAP → prioritas utama
-   * 2. Jika tidak ada, baca dari Firestore users/{uid}
-   * 3. Fallback: "anggota"
-   */
-  async function resolveRole(user) {
-    const uid = user.uid;
-    if (UID_ROLE_MAP[uid]) {
-      console.log(`[resolveRole] UID ${uid} → role dari MAP: ${UID_ROLE_MAP[uid]}`);
-      return UID_ROLE_MAP[uid];
-    }
-    try {
-      const profil = await getUserProfile(user);
-      console.log(`[resolveRole] UID ${uid} → role dari Firestore: ${profil.role}`);
-      return profil.role || "anggota";
-    } catch (e) {
-      console.warn("[resolveRole] Fallback ke anggota:", e.message);
-      return "anggota";
-    }
-  }
-
-  let sedangLogin = false;
+  let sedangLogin   = false;
   let sudahRedirect = false;
 
   // ===== Cek sesi lama: redirect HANYA jika role admin/manajer =====
@@ -159,38 +117,33 @@
       sudahRedirect = true;
       window.location.replace("dashboard-manajer.html");
     }
-    // anggota → biarkan di halaman login
+    // anggota → tetap di halaman login
   });
-
-  window.switchTab = (tab) => {
-    const isLogin = tab === "login";
-    document.getElementById("tab-login").classList.toggle("active", isLogin);
-    document.getElementById("tab-register").classList.toggle("active", !isLogin);
-    document.getElementById("form-login").classList.toggle("hidden", !isLogin);
-    document.getElementById("form-register").classList.toggle("hidden", isLogin);
-    document.getElementById("judul").textContent = isLogin ? "Login Anggota" : "Daftar Anggota";
-    document.getElementById("subjudul").textContent = isLogin
-      ? "Masuk untuk mengakses akun KDKMP Anda" : "Buat akun baru KDKMP";
-  };
 
   // ===== LOGIN =====
   document.getElementById("form-login").addEventListener("submit", async (e) => {
     e.preventDefault();
+
     const pesan = document.getElementById("pesan-login");
     const btn   = document.getElementById("btn-login");
     const email = document.getElementById("login-email").value.trim();
     const pass  = document.getElementById("login-password").value;
-    if (!email || !pass) { pesan.className = "pesan error"; pesan.textContent = "Email & password wajib diisi."; return; }
+
+    if (!email || !pass) {
+      pesan.className = "pesan error";
+      pesan.textContent = "Email & password wajib diisi.";
+      return;
+    }
 
     sedangLogin = true;
-    pesan.className = "pesan"; pesan.textContent = "Memproses...";
-    btn.disabled = true; btn.textContent = "Memproses...";
+    pesan.className = "pesan";
+    pesan.textContent = "Memproses...";
+    btn.disabled = true;
+    btn.textContent = "Memproses...";
 
     try {
       const cred = await signInWithEmailAndPassword(auth, email, pass);
       const user = cred.user;
-
-      // 🔑 Tentukan role berdasarkan UID map / Firestore
       const role = await resolveRole(user);
 
       console.log("=== LOGIN BERHASIL ===");
@@ -212,6 +165,7 @@
         setTimeout(() => window.location.replace("dashboard-manajer.html"), 600);
         return;
       }
+
       // Anggota
       pesan.className = "pesan sukses";
       pesan.textContent = `Login berhasil (${role}). Mengalihkan ke Beranda...`;
@@ -229,51 +183,16 @@
       pesan.className = "pesan error";
       pesan.textContent = map[err.code] || ("Gagal login: " + err.message);
       sedangLogin = false;
-      btn.disabled = false; btn.textContent = "Masuk";
+      btn.disabled = false;
+      btn.textContent = "Masuk";
     }
   });
 
-  // ===== REGISTER =====
-  document.getElementById("form-register").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const pesan = document.getElementById("pesan-register");
-    const btn   = document.getElementById("btn-register");
-    const nama  = document.getElementById("reg-nama").value.trim();
-    const email = document.getElementById("reg-email").value.trim();
-    const pass  = document.getElementById("reg-password").value;
-
-    pesan.className = "pesan"; pesan.textContent = "Mendaftarkan...";
-    btn.disabled = true; btn.textContent = "Mendaftarkan...";
-
-    try {
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      await updateProfile(cred.user, { displayName: nama });
-      await setDoc(doc(db, "users", cred.user.uid), {
-        email: cred.user.email, nama, role: "anggota",
-        createdAt: new Date().toISOString()
-      });
-      pesan.className = "pesan sukses";
-      pesan.textContent = "Registrasi berhasil! Silakan login.";
-      await signOut(auth);
-      setTimeout(() => {
-        switchTab("login");
-        document.getElementById("login-email").value = email;
-        btn.disabled = false; btn.textContent = "Daftar";
-      }, 1000);
-    } catch (err) {
-      const map = {
-        "auth/email-already-in-use": "Email sudah terdaftar. Silakan login.",
-        "auth/invalid-email": "Format email tidak valid.",
-        "auth/weak-password": "Password minimal 6 karakter.",
-        "auth/network-request-failed": "Koneksi internet bermasalah."
-      };
-      pesan.className = "pesan error";
-      pesan.textContent = map[err.code] || ("Gagal daftar: " + err.message);
-      btn.disabled = false; btn.textContent = "Daftar";
-    }
-  });
-
-  window.logoutKDKMP = async () => { await signOut(auth); window.location.replace("login.html"); };
+  // Helper logout (bisa dipanggil dari halaman lain bila perlu)
+  window.logoutKDKMP = async () => {
+    await signOut(auth);
+    window.location.replace("login.html");
+  };
 </script>
 
 </body>
