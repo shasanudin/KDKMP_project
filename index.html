@@ -17,13 +17,28 @@
             color: #333;
         }
 
-        /* ===== HEADER ===== */
+        /* ===== HEADER (DIPERBARUI DENGAN LOGO) ===== */
         header {
             background: linear-gradient(135deg, #c62828, #e53935);
             color: white;
             padding: 20px 0;
             text-align: center;
             box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            display: flex; /* Tambahkan flexbox untuk menyelaraskan logo dan teks */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CSS BARU UNTUK LOGO */
+        .logo-koperasi {
+            width: 90px; /* Sesuaikan ukuran logo */
+            height: auto;
+            margin-bottom: 10px; /* Jarak antara logo dan judul */
+            border-radius: 50%; /* Membuat logo bulat (opsional) */
+            background-color: white; /* Latar belakang putih agar logo kontras */
+            padding: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
         header h1 {
@@ -37,6 +52,7 @@
             opacity: 0.9;
         }
 
+        /* ... (CSS lainnya tetap sama seperti kode sebelumnya) ... */
         /* ===== NAVIGASI ===== */
         nav {
             background-color: #fff;
@@ -259,6 +275,7 @@
 
         @media (max-width: 600px) {
             header h1 { font-size: 1.4rem; }
+            .logo-koperasi { width: 70px; } /* Ukuran logo di mobile */
             nav { gap: 10px; }
             nav a { font-size: 0.85rem; padding: 5px 10px; }
             section h2 { font-size: 1.4rem; }
@@ -267,12 +284,17 @@
 </head>
 <body>
 
-    <!-- ===== HEADER ===== -->
+    <!-- ===== HEADER (DIPERBARUI DENGAN LOGO) ===== -->
     <header>
+        <!-- LOGO BARU DITAMBAHKAN DI SINI -->
+        <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" 
+             alt="Logo Koperasi Desa Merah Putih" 
+             class="logo-koperasi">
         <h1>🏪 Koperasi Desa Merah Putih</h1>
         <p>Kelurahan Merah Putih &mdash; Melayani dengan Hati, Membangun Negeri</p>
     </header>
 
+    <!-- ... (SISA KODE HTML LAINNYA SAMA PERSIS SEPERTI SEBELUMNYA) ... -->
     <!-- ===== NAVIGASI ===== -->
     <nav>
         <a href="#struktur">Struktur Koperasi</a>
