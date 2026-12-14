@@ -12,7 +12,7 @@
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.15rem; }
   .brand img { width:38px; height:38px; border-radius:50%; object-fit:cover; }
   .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
-  .nav-links a, .nav-links button { text-decoration:none; color:#333; font-weight:600; font-size:0.9rem; padding:8px 14px; border-radius:8px; transition:0.2s; background:none; border:none; cursor:pointer; font-family:inherit; }
+  .nav-links a, .nav-links button { text-decoration:none; color:#333; font-weight:600; font-size:0.9rem; padding:8px 14px; border-radius:8px; background:none; border:none; cursor:pointer; font-family:inherit; }
   .nav-links a:hover, .nav-links button:hover { color:#c62828; background:#fdeaea; }
   .nav-links .btn-logout { background:#c62828; color:#fff; }
   .nav-links .btn-logout:hover { background:#a91f1f; color:#fff; }
@@ -22,26 +22,22 @@
   .page-sub { color:#777; font-size:0.9rem; margin-bottom:24px; }
   .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:28px; }
   .stat-card { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); border-left:5px solid #c62828; }
-  .stat-card .label { font-size:0.8rem; color:#888; text-transform:uppercase; letter-spacing:0.5px; font-weight:600; }
+  .stat-card .label { font-size:0.8rem; color:#888; text-transform:uppercase; font-weight:600; }
   .stat-card .value { font-size:1.8rem; font-weight:700; color:#c62828; margin-top:6px; }
   .panel { background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:22px; margin-bottom:24px; }
   .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
   .panel-head h2 { color:#c62828; font-size:1.15rem; }
-  .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; transition:0.2s; font-family:inherit; }
+  .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit; }
   .btn-primary { background:#c62828; color:#fff; }
   .btn-primary:hover { background:#a91f1f; }
   .btn-secondary { background:#eee; color:#333; }
-  .btn-secondary:hover { background:#ddd; }
   .btn-danger { background:#fff; color:#c62828; border:2px solid #c62828; }
-  .btn-danger:hover { background:#c62828; color:#fff; }
   .btn-sm { padding:5px 12px; font-size:0.8rem; }
   table { width:100%; border-collapse:collapse; font-size:0.9rem; }
   th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; }
-  th { background:#fdf0f0; color:#c62828; font-weight:700; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.4px; }
-  tr:hover td { background:#fafafa; }
+  th { background:#fdf0f0; color:#c62828; font-weight:700; font-size:0.82rem; text-transform:uppercase; }
   .table-wrap { overflow-x:auto; }
-  .empty { text-align:center; padding:30px; color:#999; }
-  .loading { text-align:center; padding:30px; color:#888; font-weight:600; }
+  .empty, .loading { text-align:center; padding:30px; color:#888; }
   .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
   .modal-overlay.show { display:flex; }
   .modal { background:#fff; border-radius:14px; padding:26px; width:100%; max-width:480px; max-height:90vh; overflow-y:auto; }
@@ -117,11 +113,7 @@
     <input type="hidden" id="f-id">
     <div class="form-group"><label>Nama Produk</label><input type="text" id="f-nama" placeholder="cth: Beras Premium 5 kg"></div>
     <div class="form-group"><label>Rak</label>
-      <select id="f-rak">
-        <option value="A">Rak A — Sembako</option>
-        <option value="B">Rak B — Pertanian & Minuman</option>
-        <option value="C">Rak C — Alat Tulis</option>
-      </select>
+      <select id="f-rak"><option value="A">Rak A — Sembako</option><option value="B">Rak B — Pertanian</option><option value="C">Rak C — Alat Tulis</option></select>
     </div>
     <div class="form-group"><label>Baris</label><input type="text" id="f-baris" placeholder="cth: 1"></div>
     <div class="form-group"><label>Jenis</label><input type="text" id="f-jenis" placeholder="cth: Sembako"></div>
@@ -142,13 +134,9 @@
 <script type="module">
   import { auth, db, getUserProfile } from "./firebase-config.js";
   import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import {
-    collection, getDocs, doc, addDoc, updateDoc, deleteDoc
-  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { collection, getDocs, doc, addDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  let currentUser = null;
-  let produkList = [];
-  let userList = [];
+  let currentUser = null, produkList = [], userList = [];
 
   onAuthStateChanged(auth, async (user) => {
     const loading = document.getElementById("loading");
@@ -162,8 +150,11 @@
 
     try {
       const profil = await getUserProfile(user);
+      console.log("DASHBOARD → uid:", user.uid, "role:", profil.role, "email:", user.email);
+
       if (profil.role !== "admin") {
-        loading.innerHTML = `Akses ditolak (role: <b>${profil.role}</b>). Hanya Admin.<br>
+        loading.innerHTML = `Akses ditolak. Role Anda: <b style="color:#c62828">${profil.role}</b>.
+          Halaman ini hanya untuk Admin.<br><br>
           <a href='index.html' style='color:#c62828;font-weight:700'>Beranda</a> |
           <a href='login.html' style='color:#c62828;font-weight:700'>Login ulang</a>`;
         return;
@@ -179,9 +170,7 @@
     }
   });
 
-  async function muatSemuaData() {
-    await Promise.all([muatProduk(), muatUser()]);
-  }
+  async function muatSemuaData() { await Promise.all([muatProduk(), muatUser()]); }
 
   async function muatProduk() {
     const tbody = document.getElementById("tbody-produk");
@@ -191,23 +180,17 @@
       snap.forEach(d => produkList.push({ id: d.id, ...d.data() }));
       document.getElementById("stat-produk").textContent = produkList.length;
       document.getElementById("stat-rak").textContent = new Set(produkList.map(p => p.rak)).size;
-      if (produkList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="empty">Belum ada produk.</td></tr>`;
-        return;
-      }
+      if (!produkList.length) { tbody.innerHTML = `<tr><td colspan="6" class="empty">Belum ada produk.</td></tr>`; return; }
       tbody.innerHTML = produkList.map(p => `
         <tr>
-          <td>${p.nama || "-"}</td>
-          <td>${p.rak || "-"}</td>
-          <td>${p.baris || "-"}</td>
+          <td>${p.nama || "-"}</td><td>${p.rak || "-"}</td><td>${p.baris || "-"}</td>
           <td>${p.jenis || "-"}</td>
           <td>Rp ${Number(p.harga || 0).toLocaleString("id-ID")}</td>
           <td>
             <button class="btn btn-secondary btn-sm" onclick="editProduk('${p.id}')">Edit</button>
             <button class="btn btn-danger btn-sm" onclick="hapusProduk('${p.id}')">Hapus</button>
           </td>
-        </tr>
-      `).join("");
+        </tr>`).join("");
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="6" class="empty">Gagal: ${err.message}</td></tr>`;
     }
@@ -219,10 +202,8 @@
     document.getElementById("f-rak").value = "A";
     document.getElementById("modal-produk").classList.add("show");
   };
-
   window.editProduk = (id) => {
-    const p = produkList.find(x => x.id === id);
-    if (!p) return;
+    const p = produkList.find(x => x.id === id); if (!p) return;
     document.getElementById("modal-title").textContent = "Edit Produk";
     document.getElementById("f-id").value = id;
     document.getElementById("f-nama").value = p.nama || "";
@@ -233,9 +214,7 @@
     document.getElementById("f-foto").value = p.foto || "";
     document.getElementById("modal-produk").classList.add("show");
   };
-
   window.tutupModal = () => document.getElementById("modal-produk").classList.remove("show");
-
   window.simpanProduk = async () => {
     const id = document.getElementById("f-id").value;
     const data = {
@@ -247,29 +226,20 @@
       foto: document.getElementById("f-foto").value.trim(),
       updatedAt: new Date().toISOString()
     };
-    if (!data.nama) { alert("Nama produk wajib diisi."); return; }
+    if (!data.nama) { alert("Nama produk wajib."); return; }
     const btn = document.getElementById("btn-simpan");
     btn.disabled = true; btn.textContent = "Menyimpan...";
     try {
       if (id) await updateDoc(doc(db, "produk", id), data);
       else     await addDoc(collection(db, "produk"), { ...data, createdAt: new Date().toISOString() });
-      tutupModal();
-      await muatProduk();
-    } catch (err) {
-      alert("Gagal menyimpan: " + err.message);
-    } finally {
-      btn.disabled = false; btn.textContent = "Simpan";
-    }
+      tutupModal(); await muatProduk();
+    } catch (err) { alert("Gagal: " + err.message); }
+    finally { btn.disabled = false; btn.textContent = "Simpan"; }
   };
-
   window.hapusProduk = async (id) => {
-    if (!confirm("Yakin menghapus produk ini?")) return;
-    try {
-      await deleteDoc(doc(db, "produk", id));
-      await muatProduk();
-    } catch (err) {
-      alert("Gagal menghapus: " + err.message);
-    }
+    if (!confirm("Hapus produk ini?")) return;
+    try { await deleteDoc(doc(db, "produk", id)); await muatProduk(); }
+    catch (err) { alert("Gagal: " + err.message); }
   };
 
   async function muatUser() {
@@ -279,14 +249,10 @@
       userList = [];
       snap.forEach(d => userList.push({ id: d.id, ...d.data() }));
       document.getElementById("stat-user").textContent = userList.length;
-      if (userList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="empty">Belum ada data pengguna.</td></tr>`;
-        return;
-      }
+      if (!userList.length) { tbody.innerHTML = `<tr><td colspan="5" class="empty">Belum ada pengguna.</td></tr>`; return; }
       tbody.innerHTML = userList.map(u => `
         <tr>
-          <td>${u.email || "-"}</td>
-          <td>${u.nama || "-"}</td>
+          <td>${u.email || "-"}</td><td>${u.nama || "-"}</td>
           <td><b style="color:${u.role === 'admin' ? '#c62828' : (u.role === 'manajer' ? '#1565c0' : '#666')}">${u.role || "anggota"}</b></td>
           <td>${u.createdAt ? new Date(u.createdAt).toLocaleDateString("id-ID") : "-"}</td>
           <td>
@@ -294,26 +260,16 @@
             <button class="btn btn-secondary btn-sm" onclick="ubahRole('${u.id}', 'manajer')">Manajer</button>
             <button class="btn btn-secondary btn-sm" onclick="ubahRole('${u.id}', 'anggota')">Anggota</button>
           </td>
-        </tr>
-      `).join("");
+        </tr>`).join("");
     } catch (err) {
       tbody.innerHTML = `<tr><td colspan="5" class="empty">Gagal: ${err.message}</td></tr>`;
     }
   }
-
   window.ubahRole = async (uid, role) => {
-    try {
-      await updateDoc(doc(db, "users", uid), { role });
-      await muatUser();
-    } catch (err) {
-      alert("Gagal mengubah role: " + err.message);
-    }
+    try { await updateDoc(doc(db, "users", uid), { role }); await muatUser(); }
+    catch (err) { alert("Gagal: " + err.message); }
   };
-
-  window.logout = async () => {
-    await signOut(auth);
-    window.location.replace("login.html");
-  };
+  window.logout = async () => { await signOut(auth); window.location.replace("login.html"); };
 </script>
 
 </body>
