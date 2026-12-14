@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Pengurus — KDKMP</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Tahoma,sans-serif; }
+  body { background:#f4f6f9; color:#333; }
+
+  .navbar { background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.08); position:sticky; top:0; z-index:100; }
+  .navbar-inner { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:#c62828; font-weight:700; font-size:1.2rem; }
+  .brand img { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+  .nav-links { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { text-decoration:none; color:#333; font-weight:600; font-size:0.92rem; padding:8px 14px; border-radius:8px; transition:0.2s; }
+  .nav-links a:hover { color:#c62828; background:#fdeaea; }
+  .nav-links a.active { color:#c62828; background:#fdeaea; }
+  .nav-links a.btn-login { background:#c62828; color:#fff; padding:8px 20px; }
+  .nav-links a.btn-login:hover { background:#a91f1f; color:#fff; }
+
+  section { padding:50px 20px; max-width:1000px; margin:0 auto; }
+  section h1 { text-align:center; color:#c62828; margin-bottom:8px; font-size:1.8rem; }
+  .section-sub { text-align:center; color:#777; margin-bottom:40px; font-size:0.95rem; }
+
+  .struktur-container { display:flex; flex-direction:column; align-items:center; gap:0; }
+  .struktur-level { display:flex; flex-direction:column; align-items:center; width:100%; }
+  .garis-vertikal { width:2px; height:28px; background:#c62828; }
+
+  .struktur-card {
+    background:#fff; border-radius:12px; box-shadow:0 3px 12px rgba(0,0,0,0.08);
+    padding:20px 30px; text-align:center; min-width:280px; max-width:600px;
+    border-top:5px solid #c62828; transition:0.25s;
+  }
+  .struktur-card:hover { transform:translateY(-4px); box-shadow:0 8px 22px rgba(198,40,40,0.15); }
+  .struktur-card .jabatan { font-size:0.8rem; font-weight:700; color:#c62828; text-transform:uppercase; letter-spacing:1px; }
+  .struktur-card .nama { font-size:1.15rem; font-weight:700; margin-top:6px; color:#222; }
+  .struktur-card .keterangan { font-size:0.85rem; color:#777; margin-top:4px; }
+
+  /* Grid untuk pengurus & pengawas */
+  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:24px; width:100%; margin:10px 0; }
+  .grid-2 .struktur-card { min-width:auto; width:100%; }
+
+  .divider-label {
+    margin:30px 0 20px; font-weight:700; color:#c62828; font-size:1.1rem;
+    text-align:center; text-transform:uppercase; letter-spacing:1px;
+  }
+
+  footer { background:#2c2c2c; color:#ddd; text-align:center; padding:30px 20px; margin-top:40px; }
+  footer .brand-foot { color:#e53935; font-weight:700; margin-bottom:6px; }
+  footer p { font-size:0.88rem; margin:4px 0; }
+
+  @media (max-width:768px) {
+    .grid-2 { grid-template-columns:1fr; }
+    .navbar-inner { justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="brand">
+      <img src="https://raw.githubusercontent.com/shasanudin/KDKMP_project/main/img%20kdkmp/68f4342a09e41-ground-breaking-kdkmp-purworejo-dimulai-serentak_banyumas.png" alt="Logo KDKMP">
+      Koperasi Desa Merah Putih
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Beranda</a>
+      <a href="katalog.html">Katalog</a>
+      <a href="struktur.html" class="active">Struktur Pengurus</a>
+      <a href="login.html" class="btn-login">Login</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <h1>Struktur Organisasi Koperasi</h1>
+  <p class="section-sub">Koperasi Desa/Kelurahan Merah Putih (KDKMP)</p>
+
+  <div class="struktur-container">
+
+    <!-- Rapat Anggota -->
+    <div class="struktur-level">
+      <div class="struktur-card">
+        <div class="jabatan">Kekuasaan Tertinggi</div>
+        <div class="nama">Rapat Anggota</div>
+        <div class="keterangan">Forum pengambilan keputusan utama koperasi</div>
+      </div>
+    </div>
+    <div class="garis-vertikal"></div>
+
+    <!-- Pengawas -->
+    <div class="divider-label">Dewan Pengawas</div>
+    <div class="grid-2">
+      <div class="struktur-card">
+        <div class="jabatan">Ketua Pengawas</div>
+        <div class="nama">Bpk. Hendra Wijaya</div>
+      </div>
+      <div class="struktur-card">
+        <div class="jabatan">Anggota Pengawas</div>
+        <div class="nama">Ibu Ratna Sari</div>
+      </div>
+    </div>
+    <div class="garis-vertikal"></div>
+
+    <!-- Pengurus -->
+    <div class="divider-label">Pengurus Koperasi</div>
+    <div class="grid-2">
+      <div class="struktur-card">
+        <div class="jabatan">Ketua</div>
+        <div class="nama">Bpk. Ahmad Subarjo</div>
+      </div>
+      <div class="struktur-card">
+        <div class="jabatan">Sekretaris</div>
+        <div class="nama">Ibu Siti Rahayu</div>
+      </div>
+      <div class="struktur-card">
+        <div class="jabatan">Bendahara</div>
+        <div class="nama">Ibu Dewi Lestari</div>
+      </div>
+      <div class="struktur-card">
+        <div class="jabatan">Manajer Unit Usaha</div>
+        <div class="nama">Bpk. Rudi Hartono</div>
+      </div>
+    </div>
+    <div class="garis-vertikal"></div>
+
+    <!-- Unit Usaha -->
+    <div class="divider-label">Unit Usaha</div>
+    <div class="grid-2">
+      <div class="struktur-card">
+        <div class="jabatan">Unit</div>
+        <div class="nama">Sembako & Kebutuhan Pokok</div>
+      </div>
+      <div class="struktur-card">
+        <div class="jabatan">Unit</div>
+        <div class="nama">Pertanian & Minuman</div>
+      </div>
+      <div class="struktur-card">
+        <div class="jabatan">Unit</div>
+        <div class="nama">Alat Tulis & Perlengkapan</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <p class="brand-foot">Koperasi Desa Merah Putih</p>
+  <p>Kelurahan Merah Putih, Kecamatan Sejahtera, Kabupaten Makmur</p>
+  <p>&copy; 2025 KDKMP. Seluruh hak cipta dilindungi.</p>
+</footer>
+
+</body>
+</html>
