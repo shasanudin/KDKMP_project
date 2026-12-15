@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Keuangan — KDKMP</title>
 <style>
-  /* ===== VARIABEL & RESET ===== */
   :root {
     --primary: #2e7d32;
     --primary-dark: #1b5e20;
@@ -23,7 +22,6 @@
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Roboto,Tahoma,sans-serif; }
   body { background:var(--bg-body); color:var(--text-main); min-height:100vh; display:flex; flex-direction:column; }
 
-  /* ===== NAVBAR ===== */
   .navbar { background:rgba(255,255,255,0.95); backdrop-filter:blur(10px); position:sticky; top:0; z-index:100; border-bottom:1px solid var(--border); }
   .navbar-inner { max-width:1300px; margin:0 auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--primary); font-weight:700; font-size:1.15rem; }
@@ -35,25 +33,21 @@
   .nav-links .btn-logout:hover { background:var(--primary-dark); color:#fff; }
   .user-badge { background:var(--primary-light); color:var(--primary); padding:6px 14px; border-radius:20px; font-weight:700; font-size:0.85rem; }
 
-  /* ===== CONTAINER ===== */
   .container { max-width:1300px; margin:0 auto; padding:24px; flex:1; width:100%; }
   .page-title { color:var(--primary); font-size:1.6rem; margin-bottom:4px; font-weight:700; }
   .page-sub { color:var(--text-muted); font-size:0.92rem; margin-bottom:24px; }
 
-  /* ===== STATISTIK ===== */
   .stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; margin-bottom:28px; }
   .stat-card { background:var(--bg-card); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); border-left:5px solid var(--primary); transition:0.2s; }
   .stat-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-hover); }
   .stat-card .label { font-size:0.75rem; color:var(--text-muted); text-transform:uppercase; font-weight:700; letter-spacing:0.5px; }
   .stat-card .value { font-size:1.6rem; font-weight:700; color:var(--primary); margin-top:6px; }
-  .stat-card .value.small { font-size:1.1rem; }
+  .stat-card .value.small { font-size:1.05rem; }
 
-  /* ===== PANEL ===== */
   .panel { background:var(--bg-card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin-bottom:24px; }
   .panel-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; flex-wrap:wrap; gap:10px; }
   .panel-head h2 { color:var(--primary); font-size:1.15rem; }
 
-  /* ===== TOMBOL ===== */
   .btn { padding:9px 18px; border-radius:8px; border:none; font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit; transition:0.2s; display:inline-flex; align-items:center; gap:6px; }
   .btn-primary { background:var(--primary); color:#fff; }
   .btn-primary:hover { background:var(--primary-dark); }
@@ -64,7 +58,6 @@
   .btn-sm { padding:5px 12px; font-size:0.8rem; }
   .btn:disabled { opacity:0.6; cursor:not-allowed; }
 
-  /* ===== TABEL ===== */
   .table-wrap { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:0.9rem; }
   th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #eee; }
@@ -74,13 +67,11 @@
   .text-right { text-align:right; }
   .total-row td { font-weight:700; background:#f1f8e9; color:var(--primary-dark); border-top:2px solid var(--primary); }
 
-  /* ===== FORM INLINE ===== */
   .filter-row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:16px; }
   .filter-row label { font-weight:600; font-size:0.85rem; color:#444; }
-  .filter-row input { padding:8px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:0.9rem; outline:none; }
-  .filter-row input:focus { border-color:var(--primary); }
+  .filter-row input, .filter-row select { padding:8px 12px; border:2px solid #e0e0e0; border-radius:8px; font-size:0.9rem; outline:none; font-family:inherit; }
+  .filter-row input:focus, .filter-row select:focus { border-color:var(--primary); }
 
-  /* ===== MODAL ===== */
   .modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:200; padding:20px; }
   .modal-overlay.show { display:flex; }
   .modal { background:#fff; border-radius:14px; padding:26px; width:100%; max-width:520px; max-height:90vh; overflow-y:auto; box-shadow:0 10px 40px rgba(0,0,0,0.2); }
@@ -92,6 +83,9 @@
   .form-group input:disabled { background:#f5f5f5; color:#666; }
   .modal-actions { display:flex; gap:10px; margin-top:20px; }
   .modal-actions .btn { flex:1; }
+
+  .rumus-box { background:#f1f8e9; border-left:4px solid var(--primary); padding:12px 16px; border-radius:8px; margin-bottom:16px; font-size:0.85rem; color:#1b5e20; }
+  .rumus-box b { color:var(--primary-dark); }
 
   footer { background:#2c2c2c; color:#ddd; text-align:center; padding:24px; font-size:0.85rem; }
   footer .brand-foot { color:#66bb6a; font-weight:700; margin-bottom:4px; }
@@ -105,7 +99,6 @@
 </head>
 <body>
 
-<!-- ===== NAVBAR ===== -->
 <div class="navbar">
   <div class="navbar-inner">
     <a href="index.html" class="brand">
@@ -121,18 +114,16 @@
   </div>
 </div>
 
-<!-- ===== KONTEN ===== -->
 <div class="container">
   <div id="loading" class="loading">Memeriksa akses...</div>
 
   <div id="content" style="display:none;">
     <h1 class="page-title">Dashboard Keuangan KDKMP</h1>
-    <p class="page-sub">Catat belanja anggota, rekap penjualan harian, dan hitung SHU & pajak koperasi.</p>
+    <p class="page-sub">Catat belanja anggota, rekap penjualan harian, simpanan anggota, dan hitung SHU & pajak koperasi.</p>
 
-    <!-- Statistik -->
     <div class="stats-grid">
       <div class="stat-card">
-        <div class="label">Total Penjualan Hari Ini</div>
+        <div class="label">Penjualan Hari Ini</div>
         <div class="value small" id="stat-hari-ini">-</div>
       </div>
       <div class="stat-card">
@@ -140,16 +131,16 @@
         <div class="value" id="stat-transaksi">-</div>
       </div>
       <div class="stat-card">
-        <div class="label">Total Produk</div>
-        <div class="value" id="stat-produk">-</div>
-      </div>
-      <div class="stat-card">
         <div class="label">Total Anggota</div>
         <div class="value" id="stat-anggota">-</div>
       </div>
+      <div class="stat-card">
+        <div class="label">Total Simpanan</div>
+        <div class="value small" id="stat-simpanan">-</div>
+      </div>
     </div>
 
-    <!-- ===== 1. INPUT BELANJA ANGGOTA ===== -->
+    <!-- ===== 1. BELANJA ANGGOTA ===== -->
     <div class="panel">
       <div class="panel-head">
         <h2>🛒 Laporan Belanja Anggota</h2>
@@ -159,13 +150,9 @@
         <table>
           <thead>
             <tr>
-              <th>Tanggal</th>
-              <th>Nama Anggota</th>
-              <th>Produk</th>
-              <th class="text-right">Harga</th>
-              <th class="text-right">Qty</th>
-              <th class="text-right">Total</th>
-              <th>Aksi</th>
+              <th>Tanggal</th><th>Nama Anggota</th><th>Produk</th>
+              <th class="text-right">Harga</th><th class="text-right">Qty</th>
+              <th class="text-right">Total</th><th>Aksi</th>
             </tr>
           </thead>
           <tbody id="tbody-belanja">
@@ -177,9 +164,7 @@
 
     <!-- ===== 2. REKAP PENJUALAN HARIAN ===== -->
     <div class="panel">
-      <div class="panel-head">
-        <h2>📊 Rekap Penjualan Harian</h2>
-      </div>
+      <div class="panel-head"><h2>📊 Rekap Penjualan Harian</h2></div>
       <div class="filter-row">
         <label>Pilih Tanggal:</label>
         <input type="date" id="filter-tanggal" onchange="renderRekapHarian()">
@@ -188,33 +173,70 @@
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th>Nama Anggota</th>
-              <th>Produk</th>
-              <th class="text-right">Qty</th>
-              <th class="text-right">Subtotal</th>
-            </tr>
+            <tr><th>Nama Anggota</th><th>Produk</th><th class="text-right">Qty</th><th class="text-right">Subtotal</th></tr>
           </thead>
           <tbody id="tbody-rekap">
             <tr><td colspan="4" class="empty">Pilih tanggal untuk melihat rekap.</td></tr>
           </tbody>
         </table>
       </div>
-      <div id="rekap-total" style="margin-top:14px;text-align:right;font-weight:700;color:var(--primary);font-size:1.1rem;"></div>
+      <div id="rekap-total" style="margin-top:14px;text-align:right;font-weight:700;color:var(--primary);font-size:1.05rem;"></div>
     </div>
 
-    <!-- ===== 3. PEMBAGIAN SHU & PAJAK ===== -->
+    <!-- ===== 3. SIMPANAN ANGGOTA ===== -->
     <div class="panel">
       <div class="panel-head">
-        <h2>💰 Pembagian SHU & Pajak Koperasi</h2>
+        <h2>💼 Simpanan & Penyertaan Modal Anggota</h2>
+        <button class="btn btn-primary" onclick="bukaModalSimpanan()">+ Input Simpanan</button>
       </div>
+      <div class="rumus-box">
+        <b>Total Simpanan (SM)</b> = Simpanan Pokok + Simpanan Wajib + Jasa Modal (Penyertaan Modal)
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama Anggota</th>
+              <th class="text-right">Simpanan Pokok</th>
+              <th class="text-right">Simpanan Wajib</th>
+              <th class="text-right">Jasa Modal</th>
+              <th class="text-right">Total Simpanan (SM)</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-simpanan">
+            <tr><td colspan="6" class="empty">Memuat data simpanan...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== 4. PEMBAGIAN SHU & PAJAK ===== -->
+    <div class="panel">
+      <div class="panel-head"><h2>💰 Pembagian SHU & Pajak Koperasi</h2></div>
+
+      <div class="rumus-box">
+        <b>Rumus SHU Anggota:</b><br>
+        SHU Anggota = (JUA × SA/TPA) + (JMA × SM/TPM)<br>
+        <small>
+          JUA = Jasa Usaha Anggota &nbsp;|&nbsp; JMA = Jasa Modal Anggota<br>
+          SA = Total transaksi anggota &nbsp;|&nbsp; TPA = Total transaksi seluruh anggota<br>
+          SM = Total simpanan anggota &nbsp;|&nbsp; TPM = Total simpanan seluruh anggota
+        </small>
+      </div>
+
       <div class="filter-row">
         <label>Periode Tanggal:</label>
         <input type="date" id="shu-tanggal" onchange="hitungSHU()">
         <label>Pajak (%):</label>
-        <input type="number" id="shu-pajak" value="2.5" step="0.1" min="0" max="100" onchange="hitungSHU()" style="width:90px;">
+        <input type="number" id="shu-pajak" value="2.5" step="0.1" min="0" max="100" onchange="hitungSHU()" style="width:80px;">
+        <label>JUA (% dari SHU bersih):</label>
+        <input type="number" id="shu-jua" value="70" step="1" min="0" max="100" onchange="hitungSHU()" style="width:80px;">
+        <label>JMA (% dari SHU bersih):</label>
+        <input type="number" id="shu-jma" value="30" step="1" min="0" max="100" onchange="hitungSHU()" style="width:80px;">
         <button class="btn btn-accent btn-sm" onclick="hitungSHU()">Hitung SHU</button>
       </div>
+
       <div class="stats-grid" style="margin-bottom:18px;">
         <div class="stat-card">
           <div class="label">Total Penjualan (Bruto)</div>
@@ -228,19 +250,32 @@
           <div class="label">SHU Bersih</div>
           <div class="value small" id="shu-bersih">-</div>
         </div>
+        <div class="stat-card">
+          <div class="label">JUA (Jasa Usaha)</div>
+          <div class="value small" id="shu-jua-val">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">JMA (Jasa Modal)</div>
+          <div class="value small" id="shu-jma-val">-</div>
+        </div>
       </div>
+
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Nama Anggota</th>
-              <th class="text-right">Total Belanja</th>
-              <th class="text-right">Kontribusi (%)</th>
-              <th class="text-right">Bagian SHU</th>
+              <th class="text-right">SA (Transaksi)</th>
+              <th class="text-right">SA/TPA</th>
+              <th class="text-right">Jasa Usaha</th>
+              <th class="text-right">SM (Simpanan)</th>
+              <th class="text-right">SM/TPM</th>
+              <th class="text-right">Jasa Modal</th>
+              <th class="text-right">Total SHU</th>
             </tr>
           </thead>
           <tbody id="tbody-shu">
-            <tr><td colspan="4" class="empty">Klik "Hitung SHU" untuk melihat distribusi.</td></tr>
+            <tr><td colspan="8" class="empty">Klik "Hitung SHU" untuk melihat distribusi.</td></tr>
           </tbody>
         </table>
       </div>
@@ -253,37 +288,38 @@
   <div class="modal">
     <h3 id="modal-belanja-title">Tambah Belanja Anggota</h3>
     <input type="hidden" id="b-id">
-    <div class="form-group">
-      <label>Tanggal</label>
-      <input type="date" id="b-tanggal" required>
+    <div class="form-group"><label>Tanggal</label><input type="date" id="b-tanggal" required></div>
+    <div class="form-group"><label>Nama Anggota</label>
+      <select id="b-anggota" required><option value="">-- Pilih Anggota --</option></select>
     </div>
-    <div class="form-group">
-      <label>Nama Anggota</label>
-      <select id="b-anggota" required>
-        <option value="">-- Pilih Anggota --</option>
-      </select>
+    <div class="form-group"><label>Produk</label>
+      <select id="b-produk" onchange="updateHargaProduk()" required><option value="">-- Pilih Produk --</option></select>
     </div>
-    <div class="form-group">
-      <label>Produk</label>
-      <select id="b-produk" onchange="updateHargaProduk()" required>
-        <option value="">-- Pilih Produk --</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Harga Satuan (otomatis dari produk)</label>
-      <input type="number" id="b-harga" disabled>
-    </div>
-    <div class="form-group">
-      <label>Quantity</label>
-      <input type="number" id="b-qty" min="1" value="1" oninput="updateTotal()" required>
-    </div>
-    <div class="form-group">
-      <label>Total Biaya</label>
-      <input type="text" id="b-total" disabled style="font-weight:700;color:var(--primary);">
-    </div>
+    <div class="form-group"><label>Harga Satuan</label><input type="number" id="b-harga" disabled></div>
+    <div class="form-group"><label>Quantity</label><input type="number" id="b-qty" min="1" value="1" oninput="updateTotal()" required></div>
+    <div class="form-group"><label>Total Biaya</label><input type="text" id="b-total" disabled style="font-weight:700;color:var(--primary);"></div>
     <div class="modal-actions">
       <button class="btn btn-secondary" onclick="tutupModalBelanja()">Batal</button>
       <button class="btn btn-primary" id="btn-simpan-belanja" onclick="simpanBelanja()">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL SIMPANAN ===== -->
+<div class="modal-overlay" id="modal-simpanan">
+  <div class="modal">
+    <h3 id="modal-simpanan-title">Input Simpanan Anggota</h3>
+    <input type="hidden" id="s-id">
+    <div class="form-group"><label>Nama Anggota</label>
+      <select id="s-anggota" required><option value="">-- Pilih Anggota --</option></select>
+    </div>
+    <div class="form-group"><label>Simpanan Pokok (Rp)</label><input type="number" id="s-pokok" min="0" value="0"></div>
+    <div class="form-group"><label>Simpanan Wajib (Rp)</label><input type="number" id="s-wajib" min="0" value="0"></div>
+    <div class="form-group"><label>Jasa Modal / Penyertaan Modal (Rp)</label><input type="number" id="s-jasa" min="0" value="0"></div>
+    <div class="form-group"><label>Total Simpanan</label><input type="text" id="s-total" disabled style="font-weight:700;color:var(--primary);"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="tutupModalSimpanan()">Batal</button>
+      <button class="btn btn-primary" id="btn-simpan-simpanan" onclick="simpanSimpanan()">Simpan</button>
     </div>
   </div>
 </div>
@@ -297,10 +333,9 @@
   import { auth, db, getUserProfile } from "./firebase-config.js";
   import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import {
-    collection, getDocs, doc, addDoc, updateDoc, deleteDoc, query, where
+    collection, getDocs, doc, addDoc, updateDoc, deleteDoc
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  // 🔑 PEMETAAN UID → ROLE
   const UID_ROLE_MAP = {
     "0Rcrzxm05dND7c3VmLMoNM9cLZC2": "admin",
     "BSVJ8dKUi0M7r4hVOuQyud1KJL33": "manajer"
@@ -314,12 +349,12 @@
     } catch { return "anggota"; }
   }
 
-  // Data
   let produkList = [];
   let anggotaList = [];
   let belanjaList = [];
+  let simpananList = [];
 
-  // ===== GUARD AUTH + ROLE (Admin, Manajer, Keuangan) =====
+  // ===== GUARD AUTH =====
   onAuthStateChanged(auth, async (user) => {
     const loading = document.getElementById("loading");
     const content = document.getElementById("content");
@@ -334,7 +369,6 @@
       const role = await resolveRole(user);
       console.log("[dashboard-keuangan] uid:", user.uid, "role:", role);
 
-      // Izinkan Admin, Manajer, dan Keuangan
       if (!["admin", "manajer", "keuangan"].includes(role)) {
         loading.innerHTML = `Akses ditolak. Role Anda: <b style="color:#2e7d32">${role}</b>.<br><br>
           <a href='index.html' style='color:#2e7d32;font-weight:700'>Beranda</a> |
@@ -353,7 +387,6 @@
       loading.style.display = "none";
       content.style.display = "block";
 
-      // Set tanggal default
       const hariIni = new Date().toISOString().split("T")[0];
       document.getElementById("filter-tanggal").value = hariIni;
       document.getElementById("shu-tanggal").value = hariIni;
@@ -367,27 +400,22 @@
   });
 
   async function muatSemuaData() {
-    await Promise.all([muatProduk(), muatAnggota(), muatBelanja()]);
+    await Promise.all([muatProduk(), muatAnggota(), muatBelanja(), muatSimpanan()]);
   }
 
-  // ===== MUAT PRODUK =====
+  // ===== PRODUK =====
   async function muatProduk() {
     try {
       const snap = await getDocs(collection(db, "produk"));
       produkList = [];
       snap.forEach(d => produkList.push({ id: d.id, ...d.data() }));
-      document.getElementById("stat-produk").textContent = produkList.length;
-
-      // Isi dropdown produk
       const sel = document.getElementById("b-produk");
       sel.innerHTML = `<option value="">-- Pilih Produk --</option>` +
         produkList.map(p => `<option value="${p.id}" data-harga="${p.harga || 0}">${p.nama} — Rp ${Number(p.harga || 0).toLocaleString("id-ID")}</option>`).join("");
-    } catch (err) {
-      console.error("Gagal muat produk:", err);
-    }
+    } catch (err) { console.error(err); }
   }
 
-  // ===== MUAT ANGGOTA =====
+  // ===== ANGGOTA =====
   async function muatAnggota() {
     try {
       const snap = await getDocs(collection(db, "anggota"));
@@ -395,27 +423,24 @@
       snap.forEach(d => anggotaList.push({ id: d.id, ...d.data() }));
       document.getElementById("stat-anggota").textContent = anggotaList.length;
 
-      // Isi dropdown anggota
-      const sel = document.getElementById("b-anggota");
-      sel.innerHTML = `<option value="">-- Pilih Anggota --</option>` +
+      const sel1 = document.getElementById("b-anggota");
+      const sel2 = document.getElementById("s-anggota");
+      const opts = `<option value="">-- Pilih Anggota --</option>` +
         anggotaList.map(a => `<option value="${a.nama}">${a.nama}</option>`).join("");
-    } catch (err) {
-      console.error("Gagal muat anggota:", err);
-    }
+      sel1.innerHTML = opts;
+      sel2.innerHTML = opts;
+    } catch (err) { console.error(err); }
   }
 
-  // ===== MUAT BELANJA =====
+  // ===== BELANJA =====
   async function muatBelanja() {
     const tbody = document.getElementById("tbody-belanja");
     try {
       const snap = await getDocs(collection(db, "belanja_anggota"));
       belanjaList = [];
       snap.forEach(d => belanjaList.push({ id: d.id, ...d.data() }));
-
-      // Urutkan terbaru
       belanjaList.sort((a, b) => (b.tanggal || "").localeCompare(a.tanggal || ""));
 
-      // Statistik hari ini
       const hariIni = new Date().toISOString().split("T")[0];
       const hariIniList = belanjaList.filter(b => b.tanggal === hariIni);
       const totalHariIni = hariIniList.reduce((s, b) => s + (Number(b.total) || 0), 0);
@@ -423,7 +448,7 @@
       document.getElementById("stat-transaksi").textContent = hariIniList.length;
 
       if (belanjaList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada transaksi belanja. Klik "+ Tambah Belanja".</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="empty">Belum ada transaksi belanja.</td></tr>`;
         return;
       }
 
@@ -446,7 +471,6 @@
     }
   }
 
-  // ===== MODAL BELANJA =====
   window.bukaModalBelanja = () => {
     document.getElementById("modal-belanja-title").textContent = "Tambah Belanja Anggota";
     document.getElementById("b-id").value = "";
@@ -475,7 +499,6 @@
 
   window.tutupModalBelanja = () => document.getElementById("modal-belanja").classList.remove("show");
 
-  // ===== UPDATE HARGA SAAT PRODUK DIPILIH =====
   window.updateHargaProduk = () => {
     const sel = document.getElementById("b-produk");
     const opt = sel.options[sel.selectedIndex];
@@ -487,11 +510,9 @@
   window.updateTotal = () => {
     const harga = Number(document.getElementById("b-harga").value) || 0;
     const qty = Number(document.getElementById("b-qty").value) || 0;
-    const total = harga * qty;
-    document.getElementById("b-total").value = "Rp " + total.toLocaleString("id-ID");
+    document.getElementById("b-total").value = "Rp " + (harga * qty).toLocaleString("id-ID");
   };
 
-  // ===== SIMPAN BELANJA =====
   window.simpanBelanja = async () => {
     const id = document.getElementById("b-id").value;
     const tanggal = document.getElementById("b-tanggal").value;
@@ -508,19 +529,14 @@
     }
 
     const data = {
-      tanggal,
-      namaAnggota,
-      produkId,
+      tanggal, namaAnggota, produkId,
       namaProduk: produk ? produk.nama : "-",
-      harga,
-      quantity,
-      total,
+      harga, quantity, total,
       updatedAt: new Date().toISOString()
     };
 
     const btn = document.getElementById("btn-simpan-belanja");
     btn.disabled = true; btn.textContent = "Menyimpan...";
-
     try {
       if (id) await updateDoc(doc(db, "belanja_anggota", id), data);
       else    await addDoc(collection(db, "belanja_anggota"), { ...data, createdAt: new Date().toISOString() });
@@ -542,12 +558,10 @@
       await muatBelanja();
       renderRekapHarian();
       hitungSHU();
-    } catch (err) {
-      alert("Gagal menghapus: " + err.message);
-    }
+    } catch (err) { alert("Gagal menghapus: " + err.message); }
   };
 
-  // ===== 2. REKAP PENJUALAN HARIAN =====
+  // ===== REKAP HARIAN =====
   window.setTanggalHariIni = () => {
     document.getElementById("filter-tanggal").value = new Date().toISOString().split("T")[0];
     renderRekapHarian();
@@ -558,11 +572,7 @@
     const tbody = document.getElementById("tbody-rekap");
     const totalEl = document.getElementById("rekap-total");
 
-    if (!tgl) {
-      tbody.innerHTML = `<tr><td colspan="4" class="empty">Pilih tanggal terlebih dahulu.</td></tr>`;
-      totalEl.textContent = "";
-      return;
-    }
+    if (!tgl) { tbody.innerHTML = `<tr><td colspan="4" class="empty">Pilih tanggal.</td></tr>`; totalEl.textContent = ""; return; }
 
     const list = belanjaList.filter(b => b.tanggal === tgl);
     if (list.length === 0) {
@@ -574,76 +584,231 @@
     let totalSemua = 0;
     tbody.innerHTML = list.map(b => {
       totalSemua += Number(b.total) || 0;
-      return `
-        <tr>
-          <td><b>${b.namaAnggota || "-"}</b></td>
-          <td>${b.namaProduk || "-"}</td>
-          <td class="text-right">${b.quantity || 0}</td>
-          <td class="text-right">Rp ${Number(b.total || 0).toLocaleString("id-ID")}</td>
-        </tr>
-      `;
-    }).join("");
-
-    tbody.innerHTML += `
+      return `<tr>
+        <td><b>${b.namaAnggota || "-"}</b></td>
+        <td>${b.namaProduk || "-"}</td>
+        <td class="text-right">${b.quantity || 0}</td>
+        <td class="text-right">Rp ${Number(b.total || 0).toLocaleString("id-ID")}</td>
+      </tr>`;
+    }).join("") + `
       <tr class="total-row">
         <td colspan="3">TOTAL PENJUALAN HARI INI</td>
         <td class="text-right">Rp ${totalSemua.toLocaleString("id-ID")}</td>
-      </tr>
-    `;
+      </tr>`;
     totalEl.textContent = `Total Transaksi: ${list.length} | Total Penjualan: Rp ${totalSemua.toLocaleString("id-ID")}`;
   };
 
-  // ===== 3. PEMBAGIAN SHU & PAJAK =====
+  // ===== SIMPANAN =====
+  async function muatSimpanan() {
+    const tbody = document.getElementById("tbody-simpanan");
+    try {
+      const snap = await getDocs(collection(db, "simpanan_anggota"));
+      simpananList = [];
+      snap.forEach(d => simpananList.push({ id: d.id, ...d.data() }));
+
+      const totalSemua = simpananList.reduce((s, x) => s + (Number(x.total) || 0), 0);
+      document.getElementById("stat-simpanan").textContent = "Rp " + totalSemua.toLocaleString("id-ID");
+
+      if (simpananList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="empty">Belum ada data simpanan. Klik "+ Input Simpanan".</td></tr>`;
+        return;
+      }
+
+      let totalPokok = 0, totalWajib = 0, totalJasa = 0, totalAll = 0;
+      tbody.innerHTML = simpananList.map(s => {
+        totalPokok += Number(s.simpananPokok) || 0;
+        totalWajib += Number(s.simpananWajib) || 0;
+        totalJasa  += Number(s.jasaModal) || 0;
+        totalAll   += Number(s.total) || 0;
+        return `<tr>
+          <td><b>${s.namaAnggota || "-"}</b></td>
+          <td class="text-right">Rp ${Number(s.simpananPokok || 0).toLocaleString("id-ID")}</td>
+          <td class="text-right">Rp ${Number(s.simpananWajib || 0).toLocaleString("id-ID")}</td>
+          <td class="text-right">Rp ${Number(s.jasaModal || 0).toLocaleString("id-ID")}</td>
+          <td class="text-right" style="color:#2e7d32;font-weight:700;">Rp ${Number(s.total || 0).toLocaleString("id-ID")}</td>
+          <td>
+            <button class="btn btn-secondary btn-sm" onclick="editSimpanan('${s.id}')">Edit</button>
+            <button class="btn btn-secondary btn-sm" onclick="hapusSimpanan('${s.id}')" style="color:#c62828;">Hapus</button>
+          </td>
+        </tr>`;
+      }).join("") + `
+        <tr class="total-row">
+          <td>JUMLAH</td>
+          <td class="text-right">Rp ${totalPokok.toLocaleString("id-ID")}</td>
+          <td class="text-right">Rp ${totalWajib.toLocaleString("id-ID")}</td>
+          <td class="text-right">Rp ${totalJasa.toLocaleString("id-ID")}</td>
+          <td class="text-right">Rp ${totalAll.toLocaleString("id-ID")}</td>
+          <td></td>
+        </tr>`;
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty">Gagal: ${err.message}</td></tr>`;
+    }
+  }
+
+  window.bukaModalSimpanan = () => {
+    document.getElementById("modal-simpanan-title").textContent = "Input Simpanan Anggota";
+    document.getElementById("s-id").value = "";
+    document.getElementById("s-anggota").value = "";
+    document.getElementById("s-pokok").value = 0;
+    document.getElementById("s-wajib").value = 0;
+    document.getElementById("s-jasa").value = 0;
+    document.getElementById("s-total").value = "Rp 0";
+    document.getElementById("modal-simpanan").classList.add("show");
+  };
+
+  window.editSimpanan = (id) => {
+    const s = simpananList.find(x => x.id === id);
+    if (!s) return;
+    document.getElementById("modal-simpanan-title").textContent = "Edit Simpanan Anggota";
+    document.getElementById("s-id").value = id;
+    document.getElementById("s-anggota").value = s.namaAnggota || "";
+    document.getElementById("s-pokok").value = s.simpananPokok || 0;
+    document.getElementById("s-wajib").value = s.simpananWajib || 0;
+    document.getElementById("s-jasa").value = s.jasaModal || 0;
+    document.getElementById("s-total").value = "Rp " + Number(s.total || 0).toLocaleString("id-ID");
+    document.getElementById("modal-simpanan").classList.add("show");
+  };
+
+  window.tutupModalSimpanan = () => document.getElementById("modal-simpanan").classList.remove("show");
+
+  // Auto-update total simpanan saat input berubah
+  ["s-pokok","s-wajib","s-jasa"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      const p = Number(document.getElementById("s-pokok").value) || 0;
+      const w = Number(document.getElementById("s-wajib").value) || 0;
+      const j = Number(document.getElementById("s-jasa").value) || 0;
+      document.getElementById("s-total").value = "Rp " + (p + w + j).toLocaleString("id-ID");
+    });
+  });
+
+  window.simpanSimpanan = async () => {
+    const id = document.getElementById("s-id").value;
+    const namaAnggota = document.getElementById("s-anggota").value;
+    const simpananPokok = Number(document.getElementById("s-pokok").value) || 0;
+    const simpananWajib = Number(document.getElementById("s-wajib").value) || 0;
+    const jasaModal = Number(document.getElementById("s-jasa").value) || 0;
+    const total = simpananPokok + simpananWajib + jasaModal;
+
+    if (!namaAnggota) { alert("Nama anggota wajib diisi."); return; }
+
+    const data = { namaAnggota, simpananPokok, simpananWajib, jasaModal, total, updatedAt: new Date().toISOString() };
+
+    const btn = document.getElementById("btn-simpan-simpanan");
+    btn.disabled = true; btn.textContent = "Menyimpan...";
+    try {
+      if (id) await updateDoc(doc(db, "simpanan_anggota", id), data);
+      else    await addDoc(collection(db, "simpanan_anggota"), { ...data, createdAt: new Date().toISOString() });
+      tutupModalSimpanan();
+      await muatSimpanan();
+      hitungSHU();
+    } catch (err) {
+      alert("Gagal menyimpan: " + err.message);
+    } finally {
+      btn.disabled = false; btn.textContent = "Simpan";
+    }
+  };
+
+  window.hapusSimpanan = async (id) => {
+    if (!confirm("Yakin menghapus data simpanan ini?")) return;
+    try {
+      await deleteDoc(doc(db, "simpanan_anggota", id));
+      await muatSimpanan();
+      hitungSHU();
+    } catch (err) { alert("Gagal menghapus: " + err.message); }
+  };
+
+  // ===== HITUNG SHU DENGAN RUMUS RESMI =====
+  // SHU Anggota = (JUA × SA/TPA) + (JMA × SM/TPM)
   window.hitungSHU = () => {
     const tgl = document.getElementById("shu-tanggal").value;
     const pajakPersen = Number(document.getElementById("shu-pajak").value) || 0;
+    const juaPersen   = Number(document.getElementById("shu-jua").value) || 0;
+    const jmaPersen   = Number(document.getElementById("shu-jma").value) || 0;
 
+    // Transaksi pada periode
     const list = belanjaList.filter(b => b.tanggal === tgl);
     const bruto = list.reduce((s, b) => s + (Number(b.total) || 0), 0);
     const pajak = bruto * (pajakPersen / 100);
     const bersih = bruto - pajak;
 
+    // JUA & JMA (nominal)
+    const juaNominal = bersih * (juaPersen / 100);
+    const jmaNominal = bersih * (jmaPersen / 100);
+
+    // Update kartu statistik
     document.getElementById("shu-bruto").textContent = "Rp " + bruto.toLocaleString("id-ID");
     document.getElementById("shu-pajak-val").textContent = "Rp " + pajak.toLocaleString("id-ID");
     document.getElementById("shu-bersih").textContent = "Rp " + bersih.toLocaleString("id-ID");
+    document.getElementById("shu-jua-val").textContent = "Rp " + juaNominal.toLocaleString("id-ID");
+    document.getElementById("shu-jma-val").textContent = "Rp " + jmaNominal.toLocaleString("id-ID");
 
     const tbody = document.getElementById("tbody-shu");
-    if (list.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="4" class="empty">Tidak ada transaksi pada tanggal tersebut.</td></tr>`;
+
+    if (list.length === 0 && simpananList.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty">Tidak ada transaksi maupun simpanan pada periode ini.</td></tr>`;
       return;
     }
 
-    // Kelompokkan per anggota
-    const perAnggota = {};
+    // === SA (Transaksi per Anggota) ===
+    const perAnggotaSA = {};
     list.forEach(b => {
       const nama = b.namaAnggota || "Tanpa Nama";
-      perAnggota[nama] = (perAnggota[nama] || 0) + (Number(b.total) || 0);
+      perAnggotaSA[nama] = (perAnggotaSA[nama] || 0) + (Number(b.total) || 0);
     });
+    const TPA = Object.values(perAnggotaSA).reduce((s, v) => s + v, 0);
 
-    // Hitung kontribusi & bagian SHU
-    const entries = Object.entries(perAnggota).sort((a, b) => b[1] - a[1]);
-    tbody.innerHTML = entries.map(([nama, total]) => {
-      const kontribusi = bruto > 0 ? (total / bruto) * 100 : 0;
-      const bagian = (total / bruto) * bersih;
-      return `
-        <tr>
-          <td><b>${nama}</b></td>
-          <td class="text-right">Rp ${total.toLocaleString("id-ID")}</td>
-          <td class="text-right">${kontribusi.toFixed(2)}%</td>
-          <td class="text-right" style="color:#2e7d32;font-weight:700;">Rp ${bagian.toLocaleString("id-ID")}</td>
-        </tr>
-      `;
-    }).join("");
+    // === SM (Simpanan per Anggota) ===
+    const perAnggotaSM = {};
+    simpananList.forEach(s => {
+      const nama = s.namaAnggota || "Tanpa Nama";
+      perAnggotaSM[nama] = (perAnggotaSM[nama] || 0) + (Number(s.total) || 0);
+    });
+    const TPM = Object.values(perAnggotaSM).reduce((s, v) => s + v, 0);
 
-    // Baris total
-    tbody.innerHTML += `
+    // Gabungkan semua nama (dari transaksi & simpanan)
+    const semuaNama = new Set([...Object.keys(perAnggotaSA), ...Object.keys(perAnggotaSM)]);
+
+    if (semuaNama.size === 0) {
+      tbody.innerHTML = `<tr><td colspan="8" class="empty">Tidak ada data anggota untuk dihitung.</td></tr>`;
+      return;
+    }
+
+    // Hitung SHU per anggota
+    const hasil = [...semuaNama].map(nama => {
+      const SA = perAnggotaSA[nama] || 0;
+      const SM = perAnggotaSM[nama] || 0;
+      const rasioSA = TPA > 0 ? SA / TPA : 0;
+      const rasioSM = TPM > 0 ? SM / TPM : 0;
+      const jasaUsaha = juaNominal * rasioSA;
+      const jasaModal = jmaNominal * rasioSM;
+      const totalSHU = jasaUsaha + jasaModal;
+      return { nama, SA, SM, rasioSA, rasioSM, jasaUsaha, jasaModal, totalSHU };
+    }).sort((a, b) => b.totalSHU - a.totalSHU);
+
+    // Render tabel
+    let totalJasaUsaha = 0, totalJasaModal = 0, totalSHUAll = 0;
+    tbody.innerHTML = hasil.map(h => {
+      totalJasaUsaha += h.jasaUsaha;
+      totalJasaModal += h.jasaModal;
+      totalSHUAll    += h.totalSHU;
+      return `<tr>
+        <td><b>${h.nama}</b></td>
+        <td class="text-right">Rp ${h.SA.toLocaleString("id-ID")}</td>
+        <td class="text-right">${(h.rasioSA * 100).toFixed(2)}%</td>
+        <td class="text-right">Rp ${h.jasaUsaha.toLocaleString("id-ID")}</td>
+        <td class="text-right">Rp ${h.SM.toLocaleString("id-ID")}</td>
+        <td class="text-right">${(h.rasioSM * 100).toFixed(2)}%</td>
+        <td class="text-right">Rp ${h.jasaModal.toLocaleString("id-ID")}</td>
+        <td class="text-right" style="color:#2e7d32;font-weight:700;">Rp ${h.totalSHU.toLocaleString("id-ID")}</td>
+      </tr>`;
+    }).join("") + `
       <tr class="total-row">
-        <td>JUMLAH</td>
-        <td class="text-right">Rp ${bruto.toLocaleString("id-ID")}</td>
-        <td class="text-right">100%</td>
-        <td class="text-right">Rp ${bersih.toLocaleString("id-ID")}</td>
-      </tr>
-    `;
+        <td colspan="3">JUMLAH</td>
+        <td class="text-right">Rp ${totalJasaUsaha.toLocaleString("id-ID")}</td>
+        <td colspan="2"></td>
+        <td class="text-right">Rp ${totalJasaModal.toLocaleString("id-ID")}</td>
+        <td class="text-right">Rp ${totalSHUAll.toLocaleString("id-ID")}</td>
+      </tr>`;
   };
 
   // ===== LOGOUT =====
