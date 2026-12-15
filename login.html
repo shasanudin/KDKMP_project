@@ -17,6 +17,7 @@
   .nav-links a:hover { color:#c62828; background:#fdeaea; }
   .nav-links a.active { color:#c62828; background:#fdeaea; }
   .nav-links a.btn-login { background:#c62828; color:#fff; padding:8px 20px; }
+  .nav-links a.btn-login:hover { background:#a91f1f; color:#fff; }
 
   .login-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
   .login-card { background:#fff; border-radius:16px; box-shadow:0 8px 30px rgba(0,0,0,0.1); padding:40px 36px; width:100%; max-width:420px; }
@@ -82,7 +83,7 @@
     <div class="login-foot">
       Belum memiliki akun?<br>
       Hubungi pengurus koperasi untuk pendaftaran akun.<br>
-      <b>Admin:</b> admin@kdkmp.id &nbsp;|&nbsp; <b>Manajer:</b> manajer@kdkmp.id
+      <b>Admin:</b> admin@kdkmp.id &nbsp;|&nbsp; <b>Manajer:</b> manajer@kdkmp.id &nbsp;|&nbsp; <b>Keuangan:</b> keuangan@kdkmp.id
     </div>
   </div>
 </div>
@@ -100,23 +101,36 @@
     signOut
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
+  // ============================================================
+  // 🔑 PETA REDIRECT BERDASARKAN ROLE
+  // ============================================================
+  const ROLE_REDIRECT = {
+    "admin":    "dashboard-admin.html",
+    "manajer":  "dashboard-manajer.html",
+    "keuangan": "dashboard-keuangan.html"
+  };
+
   let sedangLogin   = false;
   let sudahRedirect = false;
 
-  // ===== Cek sesi lama: redirect HANYA jika role admin/manajer =====
+  function redirectSesuaiRole(role) {
+    const target = ROLE_REDIRECT[role];
+    if (target) {
+      sudahRedirect = true;
+      window.location.replace(target);
+      return true;
+    }
+    return false; // anggota → tidak redirect otomatis
+  }
+
+  // ===== Cek sesi lama: redirect HANYA jika role punya dashboard =====
   onAuthStateChanged(auth, async (user) => {
     if (!user) return;
     if (sedangLogin) return;
     if (sudahRedirect) return;
 
     const role = await resolveRole(user);
-    if (role === "admin") {
-      sudahRedirect = true;
-      window.location.replace("dashboard-admin.html");
-    } else if (role === "manajer") {
-      sudahRedirect = true;
-      window.location.replace("dashboard-manajer.html");
-    }
+    redirectSesuaiRole(role);
     // anggota → tetap di halaman login
   });
 
@@ -151,6 +165,7 @@
       console.log("Email:", user.email);
       console.log("Role :", role);
 
+      // Redirect sesuai role jika punya dashboard
       if (role === "admin") {
         sudahRedirect = true;
         pesan.className = "pesan sukses";
@@ -165,8 +180,15 @@
         setTimeout(() => window.location.replace("dashboard-manajer.html"), 600);
         return;
       }
+      if (role === "keuangan") {
+        sudahRedirect = true;
+        pesan.className = "pesan sukses";
+        pesan.textContent = "Login berhasil (keuangan). Mengalihkan ke Dashboard Keuangan...";
+        setTimeout(() => window.location.replace("dashboard-keuangan.html"), 600);
+        return;
+      }
 
-      // Anggota
+      // Anggota biasa → tetap sukses login, arahkan ke beranda
       pesan.className = "pesan sukses";
       pesan.textContent = `Login berhasil (${role}). Mengalihkan ke Beranda...`;
       setTimeout(() => window.location.replace("index.html"), 800);
